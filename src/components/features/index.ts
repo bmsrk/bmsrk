@@ -11,6 +11,7 @@ export { default as RecruiterPitchMode } from './RecruiterPitchMode';
 export { default as ProfileWelcomePopup } from './ProfileWelcomePopup';
 export { default as CenteredWelcomeModal } from './CenteredWelcomeModal';
 export { default as WelcomeCard } from './WelcomeCard';
+export { default as InteractiveModePopup } from './InteractiveModePopup';
 export { default as LoadingModal } from './LoadingModal';
 export { default as ClippyHandoff } from './ClippyHandoff';
 export { default as HelpPage } from './HelpPage';

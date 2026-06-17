@@ -20,9 +20,8 @@ import {
   PrintableResume,
   HireMe,
   HelpPage,
-  WelcomeCard,
+  InteractiveModePopup,
   RecruiterPitchMode,
-  LoadingModal,
 } from './components/features';
 import { useOnboardingStorage } from './hooks';
 
@@ -33,21 +32,8 @@ const App: React.FC = () => {
   const [clippySkill, setClippySkill] = useState<string | undefined>(undefined);
   const [showClippy, setShowClippy] = useState(false);
   const [showPitchMode, setShowPitchMode] = useState(false);
-  const [showWelcomeCard, setShowWelcomeCard] = useState(false);
-  const [showLoadingModal, setShowLoadingModal] = useState(true);
+  const [showInteractivePopup, setShowInteractivePopup] = useState(!hasSeenWelcome);
   const [generatePDFFunction, setGeneratePDFFunction] = useState<(() => void) | null>(null);
-
-  // Show welcome card only if not seen before (using localStorage v2)
-  React.useEffect(() => {
-    if (!showLoadingModal && !hasSeenWelcome && !showPitchMode) {
-      setShowWelcomeCard(true);
-    }
-    return undefined;
-  }, [showLoadingModal, hasSeenWelcome, showPitchMode]);
-
-  const handleLoadingComplete = () => {
-    setShowLoadingModal(false);
-  };
 
   const handlePrint = () => {
     window.print();
@@ -72,28 +58,24 @@ const App: React.FC = () => {
     setShowClippy(true);
   };
 
-  const handlePitchModeComplete = () => {
-    setShowPitchMode(false);
-    markTourCompleted();
-  };
-
-  const handleWelcomeCardDismiss = () => {
-    setShowWelcomeCard(false);
+  const handleInteractivePopupDismiss = () => {
+    setShowInteractivePopup(false);
     markWelcomeSeen();
   };
 
-  const handleWelcomeStartTour = () => {
-    setShowWelcomeCard(false);
+  const handleInteractivePopupActivate = () => {
+    setShowInteractivePopup(false);
     markWelcomeSeen();
     setActiveTab('summary');
-    // Start recruiter tour directly (no handoff)
-    setTimeout(() => {
-      setShowPitchMode(true);
-    }, 300);
   };
 
   const handleStartPitchMode = () => {
     setShowPitchMode(true);
+  };
+
+  const handlePitchModeComplete = () => {
+    setShowPitchMode(false);
+    markTourCompleted();
   };
 
   if (loading) {
@@ -152,9 +134,6 @@ const App: React.FC = () => {
 
   return (
     <>
-    {/* Loading Modal - Shows first and preloads profile image */}
-    {showLoadingModal && <LoadingModal onLoadingComplete={handleLoadingComplete} />}
-    
     <DynamicsShell 
       onPrint={handlePrint} 
       title={name} 
@@ -399,12 +378,11 @@ const App: React.FC = () => {
 
     </DynamicsShell>
     
-    {/* Welcome Card - Non-blocking, shows once per device */}
-    {showWelcomeCard && (
-      <WelcomeCard
-        onStartTour={handleWelcomeStartTour}
-        onDismiss={handleWelcomeCardDismiss}
-        profileImageSrc="./profile.jpg"
+    {/* Interactive Mode Popup - Non-blocking, top-right, shows once per session */}
+    {showInteractivePopup && (
+      <InteractiveModePopup
+        onActivate={handleInteractivePopupActivate}
+        onDismiss={handleInteractivePopupDismiss}
       />
     )}
 
