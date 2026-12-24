@@ -1,18 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { ClippyIcon } from '../common/Icons';
-import { Project, SkillMetadata } from '../../types';
+import { SkillMetadata } from '../../types';
 import { getSkillUrl, getSkillDescription } from '../../utils';
 
 interface ClippyProps {
   onClose: () => void;
   skill?: string;
-  projects?: Project[];
   skillMetadata?: Record<string, SkillMetadata>;
 }
 
 const CLIPPY_MESSAGES = [
   "Looking to learn more? I'm here to help!",
-  "Click on any skill to see project details and learn more.",
+  "Click on any skill to learn more about the technology.",
   "Need information? Try exploring the different tabs.",
   "Questions? Feel free to browse around or ask me!",
 ];
@@ -22,10 +21,22 @@ const getClippyResponse = (input: string): string => {
   const lowerInput = input.toLowerCase().trim();
   
   if (lowerInput.includes('dynamics') || lowerInput.includes('d365')) {
-    return "Dynamics 365? Bruno's been doing that for 10+ years. That's like 100 in dog years! 🐕";
+    return "Dynamics 365? Bruno's been building on it for 15+ years, since Dynamics CRM 2011. That's like 105 in dog years! 🐕";
   }
   if (lowerInput.includes('azure')) {
     return "Azure integrations? Bruno's processed over 50,000 daily transactions. That's a LOT of clouds! ☁️";
+  }
+  if (lowerInput.includes('datadog')) {
+    return "Datadog? Bruno has used it extensively in production to monitor and troubleshoot Dynamics 365 solutions! 📊";
+  }
+  if (lowerInput.includes('xrmtoolbox')) {
+    return "XrmToolBox? Bruno has been using it since the Dynamics CRM 2011 version! 🧰";
+  }
+  if (lowerInput.includes('github')) {
+    return "GitHub? Bruno runs CI/CD pipelines on both GitHub Actions and Azure DevOps! 🚀";
+  }
+  if (lowerInput.includes('plugin')) {
+    return "Plugins? C#/.NET plugins and custom APIs are core to Bruno's work, including architectures processing 10,000+ records daily! 🔌";
   }
   if (lowerInput.includes('help')) {
     return "Need help? Try clicking on different tabs, or ask me about any skill you see! 💡";
@@ -34,7 +45,7 @@ const getClippyResponse = (input: string): string => {
     return "Ah, the legendary Ninja Cat! We go way back. I taught it the art of the paperclip. 🥷📎";
   }
   if (lowerInput.includes('microsoft') || lowerInput.includes('msft')) {
-    return "Microsoft? Bruno is a Microsoft Certified Trainer with multiple certifications! 🎓";
+    return "Microsoft stack? Dynamics 365, Dataverse, Power Platform, Azure... Bruno has been hands-on with all of it since 2011! 🎓";
   }
   if (lowerInput.includes('power platform') || lowerInput.includes('powerapps')) {
     return "Power Platform is Bruno's specialty! PCF components, Power Apps, Power Automate - you name it! ⚡";
@@ -45,35 +56,36 @@ const getClippyResponse = (input: string): string => {
   if (lowerInput.includes('clippy') || lowerInput.includes('you')) {
     return "Me? I'm just here to help! Been doing this since '97. Still got it! 😎📎";
   }
-  if (lowerInput.includes('hire') || lowerInput.includes('rate') || lowerInput.includes('contract')) {
-    return "Interested in hiring Bruno? Check out the 'Hire Me' tab for rates and availability! 💼";
+  if (
+    lowerInput.includes('hire') ||
+    lowerInput.includes('contact') ||
+    lowerInput.includes('contract') ||
+    lowerInput.includes('role') ||
+    lowerInput.includes('work')
+  ) {
+    return "Interested in collaborating with Bruno on a consulting engagement or a developer / architect role? Reach out directly via email or LinkedIn from the Summary tab! 💼";
   }
   if (lowerInput.includes('experience') || lowerInput.includes('years')) {
-    return "Bruno has 10+ years of enterprise-scale Dynamics 365 experience across multiple industries! 💪";
+    return "Bruno has 15+ years of hands-on Dynamics 365 & Power Platform development and architecture experience across multiple industries! 💪";
   }
   
   // Fallback responses
   const fallbacks = [
     "That's a great question! Try exploring the different tabs to learn more! 🔍",
-    "Interesting! Bruno has worked on projects across finance, manufacturing, and government sectors! 🏢",
-    "Good thinking! You can click on any skill to see which projects used it! 🎯",
-    "I like your curiosity! Check out the Projects tab to see Bruno's impressive work! 🚀",
+    "Interesting! Bruno has worked across finance, manufacturing, healthcare, and telecom! 🏢",
+    "Good thinking! You can click on any skill to learn more about it! 🎯",
+    "I like your curiosity! Check out the Experience tab to see Bruno's track record! 🚀",
     "Keep exploring! There are lots of Easter eggs hidden in this portfolio! 🥚",
   ];
   return fallbacks[Math.floor(Math.random() * fallbacks.length)] || fallbacks[0]!;
 };
 
-const Clippy: React.FC<ClippyProps> = ({ onClose, skill, projects = [], skillMetadata }) => {
+const Clippy: React.FC<ClippyProps> = ({ onClose, skill, skillMetadata }) => {
   const [currentMessage, setCurrentMessage] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const [chatHistory, setChatHistory] = useState<Array<{ type: 'user' | 'clippy'; message: string }>>([]);
   const [isTyping, setIsTyping] = useState(false);
-
-  // Calculate project count for the skill
-  const projectCount = skill
-    ? projects.filter((p) => p.technologies.includes(skill)).length
-    : 0;
 
   // Get skill description and URL
   const description = skill ? getSkillDescription(skill, skillMetadata) : '';
@@ -81,18 +93,31 @@ const Clippy: React.FC<ClippyProps> = ({ onClose, skill, projects = [], skillMet
 
   useEffect(() => {
     // Animate in
-    setTimeout(() => setIsVisible(true), 100);
-    
+    const timer = setTimeout(() => setIsVisible(true), 100);
+
     // Random message if no skill is provided
     if (!skill) {
       setCurrentMessage(Math.floor(Math.random() * CLIPPY_MESSAGES.length));
     }
+
+    return () => clearTimeout(timer);
   }, [skill]);
 
   const handleClose = () => {
     setIsVisible(false);
     setTimeout(onClose, 300);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsVisible(false);
+        setTimeout(onClose, 300);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   const nextMessage = () => {
     setCurrentMessage((prev) => (prev + 1) % CLIPPY_MESSAGES.length);
@@ -116,14 +141,14 @@ const Clippy: React.FC<ClippyProps> = ({ onClose, skill, projects = [], skillMet
   };
 
   return (
-    <div 
-      className={`fixed bottom-6 right-6 z-[100] no-print transition-all duration-300 ${
+    <div
+      className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] no-print transition-all duration-300 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
       }`}
     >
       <div className="relative">
-        {/* Office 97 Style Dialog - Reduced size */}
-        <div className="absolute bottom-full right-0 mb-3 w-[360px] bg-[#d4d0c8] rounded-sm shadow-[inset_2px_2px_0_0_#ffffff,inset_-2px_-2px_0_0_#808080,3px_3px_12px_rgba(0,0,0,0.5)] max-h-[480px] overflow-hidden border-t-2 border-l-2 border-[#ffffff] border-r-2 border-b-2 border-r-[#404040] border-b-[#404040]" style={{ fontFamily: '"MS Sans Serif", Tahoma, Arial, sans-serif' }}>
+        {/* Office 97 Style Dialog - Responsive width */}
+        <div className="absolute bottom-full right-0 mb-3 w-[min(360px,calc(100vw-2rem))] bg-[#d4d0c8] rounded-sm shadow-[inset_2px_2px_0_0_#ffffff,inset_-2px_-2px_0_0_#808080,3px_3px_12px_rgba(0,0,0,0.5)] max-h-[480px] overflow-hidden border-t-2 border-l-2 border-[#ffffff] border-r-2 border-b-2 border-r-[#404040] border-b-[#404040]" style={{ fontFamily: '"MS Sans Serif", Tahoma, Arial, sans-serif' }}>
           {/* Title Bar - Classic Windows style */}
           <div className="bg-gradient-to-r from-[#000080] to-[#1084d0] px-2 py-1.5 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -159,11 +184,6 @@ const Clippy: React.FC<ClippyProps> = ({ onClose, skill, projects = [], skillMet
               <p className="text-xs text-black mb-2 leading-relaxed">
                 {description}
               </p>
-              {projectCount > 0 && (
-                <p className="text-xs font-bold text-[#000080] mb-2">
-                  Bruno has used this in {projectCount} project{projectCount !== 1 ? 's' : ''}!
-                </p>
-              )}
               {skillUrl && (
                 <div className="mt-3 pt-2 border-t-[2px] border-[#808080]">
                   <a

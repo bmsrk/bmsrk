@@ -1,73 +1,58 @@
 import { test, expect } from '@playwright/test';
+import { clippyWindow, openApp, screenshot, view } from './helpers';
 
 test.describe('Summary Tab', () => {
-  test('should display professional summary and core competencies (desktop)', async ({ page }) => {
-    await page.goto('/');
-    
-    // Wait for page to load
-    await expect(page.locator('text=Bruno Maciel Servulo')).toBeVisible();
-    
-    // Navigate to Summary tab (should be default)
-    await page.click('text=Summary');
-    await page.waitForTimeout(500);
-    
-    // Verify key sections are visible
-    await expect(page.locator('text=Professional Summary')).toBeVisible();
-    await expect(page.locator('text=Core Competencies')).toBeVisible();
-    await expect(page.locator('text=Contact Details')).toBeVisible();
-    
-    // Verify content
-    await expect(page.locator('text=Senior Software Engineer')).toBeVisible();
-    await expect(page.locator('text=Microsoft Dynamics 365')).toBeVisible();
-    
-    // Take desktop screenshot
-    await page.screenshot({ 
-      path: 'screenshots/01-summary-desktop.png',
-      fullPage: true 
-    });
+  test('should display executive summary, core competencies, and no pricing', async (
+    { page },
+    testInfo
+  ) => {
+    await openApp(page);
+
+    const ui = view(page);
+    for (const title of ['Profile Overview', 'Direct Contact']) {
+      await expect(ui.getByRole('heading', { name: title })).toBeVisible();
+    }
+    await expect(ui.getByRole('heading', { name: /Core Competencies/ })).toBeVisible();
+    await expect(ui.getByRole('heading', { name: 'Featured Case Studies' })).toHaveCount(0);
+
+    // Hands-on developer positioning, stated in full under the name
+    await expect(page.getByText(/Dynamics 365 CE Specialist Developer \|/).first()).toBeVisible();
+    await expect(ui.getByRole('link', { name: 'Get in Touch' })).toBeVisible();
+    await expect(ui.getByRole('button', { name: 'ATS PDF', exact: true })).toBeVisible();
+    await expect(ui.getByRole('button', { name: 'Experience', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Case Studies', exact: true })).toHaveCount(0);
+
+    // Pricing and the old Hire Me tab are gone
+    await expect(page.getByText('Hire Me')).toHaveCount(0);
+    await expect(page.getByText(/\$\d+/)).toHaveCount(0);
+
+    await screenshot(page, testInfo, '01-summary-desktop.png');
   });
 
-  test('should display summary on mobile', async ({ page, browserName }) => {
-    if (browserName !== 'mobile') {
-      test.skip();
-    }
-    
-    await page.goto('/');
-    await page.waitForTimeout(500);
-    
-    // Verify mobile layout
-    await expect(page.locator('text=Bruno Maciel Servulo')).toBeVisible();
-    
-    // Take mobile screenshot
-    await page.screenshot({ 
-      path: 'screenshots/01-summary-mobile.png',
-      fullPage: true 
-    });
+  test('should show compact quick actions on mobile', async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'mobile', 'Mobile layout only');
+
+    await openApp(page);
+
+    await expect(view(page).getByRole('heading', { name: /Core Competencies/ })).toBeVisible();
+
+    // The command bar gives way to Contact, Copy Email and PDF buttons
+    await expect(page.getByRole('button', { name: 'Contact' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'PDF', exact: true })).toBeVisible();
+
+    await screenshot(page, testInfo, '01-summary-mobile.png');
   });
 
-  test('should trigger Clippy when clicking core competency', async ({ page }) => {
-    await page.goto('/');
-    await page.click('text=Summary');
-    await page.waitForTimeout(500);
-    
-    // Close pitch mode if it appears (first-time visitor)
-    const pitchModeVisible = await page.locator('text=Clippy\'s Guided Tour').isVisible().catch(() => false);
-    if (pitchModeVisible) {
-      await page.click('[aria-label="Close tour"]');
-      await page.waitForTimeout(300);
-    }
-    
-    // Click on a core competency
-    await page.click('text=Microsoft Dynamics 365');
-    await page.waitForTimeout(500);
-    
-    // Verify Clippy appears
-    await expect(page.locator('text=📎')).toBeVisible();
-    
-    // Take screenshot with Clippy
-    await page.screenshot({ 
-      path: 'screenshots/02-clippy-competency.png',
-      fullPage: false 
-    });
+  test('should trigger Clippy when clicking core competency', async ({ page }, testInfo) => {
+    await openApp(page);
+
+    await view(page)
+      .getByRole('button', {
+        name: 'Learn more about Dynamics 365 CE: Plugins, Custom APIs & JavaScript',
+      })
+      .click();
+
+    await expect(clippyWindow(page)).toBeVisible();
+    await screenshot(page, testInfo, '02-clippy-competency.png', false);
   });
 });

@@ -1,68 +1,40 @@
 import { test, expect } from '@playwright/test';
+import { openApp, screenshot, view } from './helpers';
 
 test.describe('Experience Tab', () => {
-  test('should display experience timeline', async ({ page }) => {
-    await page.goto('/');
-    
-    // Close pitch mode
-    const pitchModeVisible = await page.locator('text=Clippy\'s Guided Tour').isVisible().catch(() => false);
-    if (pitchModeVisible) {
-      await page.click('[aria-label="Close tour"]');
-      await page.waitForTimeout(300);
-    }
-    
-    // Navigate to Experience tab
-    await page.click('text=Experience');
-    await page.waitForTimeout(500);
-    
-    // Verify experience section
-    await expect(page.locator('text=Professional Experience')).toBeVisible();
-    
-    // Verify companies are listed
-    await expect(page.locator('text=fivemonkey devs')).toBeVisible();
-    await expect(page.locator('text=Dynamics 365 Specialist')).toBeVisible();
-    
-    // Take screenshot
-    await page.screenshot({ 
-      path: 'screenshots/08-experience.png',
-      fullPage: true 
-    });
+  test('should display experience timeline and employment badges', async ({ page }, testInfo) => {
+    await openApp(page, '#experience');
+
+    const ui = view(page);
+    await expect(
+      ui.getByRole('heading', { name: 'Professional Experience', exact: true })
+    ).toBeVisible();
+    await expect(ui.getByText(/Chronological track record .* \(10 roles\)/)).toBeVisible();
+    await expect(ui.getByText('fivemonkey devs', { exact: true })).toBeVisible();
+    await expect(ui.getByText('Independent Contractor', { exact: true })).toBeVisible();
+
+    // A remote role shows its location as plain text, without a map link
+    await expect(ui.getByText('Remote', { exact: true })).toBeVisible();
+    await expect(ui.getByRole('link', { name: /Remote/ })).toHaveCount(0);
+
+    await screenshot(page, testInfo, '08-experience.png');
   });
 
-  test('should expand experience items', async ({ page }) => {
-    await page.goto('/');
-    await page.click('text=Experience');
-    await page.waitForTimeout(500);
-    
-    // Close pitch mode
-    const pitchModeVisible = await page.locator('text=Clippy\'s Guided Tour').isVisible().catch(() => false);
-    if (pitchModeVisible) {
-      await page.click('[aria-label="Close tour"]');
-    }
-    
-    // Find and click a collapsed experience item (if any)
-    const expandButtons = page.locator('button:has-text("Show more")');
-    const count = await expandButtons.count();
-    
-    if (count > 0) {
-      await expandButtons.first().click();
-      await page.waitForTimeout(300);
-      
-      // Verify expanded content
-      await expect(page.locator('text=Show less')).toBeVisible();
-      
-      await page.screenshot({ 
-        path: 'screenshots/09-experience-expanded.png',
-        fullPage: true 
-      });
-    } else {
-      // First item should be expanded by default
-      await expect(page.locator('text=Architected secure cloud-native CRM solutions')).toBeVisible();
-      
-      await page.screenshot({ 
-        path: 'screenshots/09-experience-expanded.png',
-        fullPage: true 
-      });
-    }
+  test('should support Expand All and Collapse All controls', async ({ page }, testInfo) => {
+    await openApp(page, '#experience');
+
+    const ui = view(page);
+    // The oldest role starts collapsed
+    await expect(ui.getByRole('button', { name: 'Expand Consultant at AlfaPeople' })).toBeVisible();
+
+    await ui.getByRole('button', { name: 'Expand All' }).click();
+    await expect(
+      ui.getByRole('button', { name: 'Collapse Consultant at AlfaPeople' })
+    ).toBeVisible();
+    await expect(ui.getByText('Rescued 15 at-risk CRM projects', { exact: false })).toBeVisible();
+    await screenshot(page, testInfo, '09-experience-expanded.png');
+
+    await ui.getByRole('button', { name: 'Collapse All' }).click();
+    await expect(ui.getByRole('button', { name: 'Expand Consultant at AlfaPeople' })).toBeVisible();
   });
 });

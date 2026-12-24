@@ -12,11 +12,11 @@ interface SEOProps {
 }
 
 const SEO: React.FC<SEOProps> = ({
-  title = "Bruno Servulo | Dynamics 365 Technical Specialist",
-  description = "Microsoft-certified Technical Specialist with 15 years of experience architecting enterprise-scale Dynamics 365 Customer Engagement, Power Platform, and Azure integration solutions.",
-  canonical = "https://bmsrk.github.io/",
-  ogImage = "https://bmsrk.github.io/profile.jpg",
-  ogUrl = "https://bmsrk.github.io/",
+  title = "Bruno Maciel Servulo | Dynamics 365 CE Specialist Developer",
+  description = "Dynamics 365 CE developer and solution architect with 15+ years of hands-on delivery: Dataverse plugins, Power Platform, Azure integrations, CI/CD and troubleshooting.",
+  canonical = "https://bmsrk.github.io/bmsrk/",
+  ogImage = "https://github.com/bmsrk.png",
+  ogUrl = "https://bmsrk.github.io/bmsrk/",
   ogType = "profile",
   twitterCard = "summary_large_image"
 }) => {

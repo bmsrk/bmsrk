@@ -1,2 +1,8 @@
 export { transformApiResponse } from './dataTransformers';
-export { getSkillDescription, getSkillUrl, getCompetencyDescription } from './skillUtils';
+export { exportResumePdf } from './resumePdf';
+export {
+  getSkillDescription,
+  getSkillUrl,
+  getCompetencyDescription,
+  doesSkillMatchProject,
+} from './skillUtils';

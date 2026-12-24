@@ -18,13 +18,18 @@ const AchievementNotification: React.FC<AchievementNotificationProps> = ({ achie
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    setTimeout(() => setIsVisible(true), 100);
-    const timer = setTimeout(() => {
+    let dismissTimer: ReturnType<typeof setTimeout> | null = null;
+    const showTimer = setTimeout(() => setIsVisible(true), 100);
+    const hideTimer = setTimeout(() => {
       setIsVisible(false);
-      setTimeout(onDismiss, 300);
+      dismissTimer = setTimeout(onDismiss, 300);
     }, 5000);
-    
-    return () => clearTimeout(timer);
+
+    return () => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+      if (dismissTimer) clearTimeout(dismissTimer);
+    };
   }, [onDismiss]);
 
   const handleClose = () => {
@@ -33,15 +38,15 @@ const AchievementNotification: React.FC<AchievementNotificationProps> = ({ achie
   };
 
   return (
-    <button 
+    <button
       onClick={handleClose}
-      className={`fixed top-20 right-6 z-[100] no-print cursor-pointer hover:scale-105 transition-all duration-300 ${
+      className={`fixed top-16 right-4 sm:top-20 sm:right-6 z-[100] no-print cursor-pointer hover:scale-[1.02] transition-all duration-300 ${
         isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
-      } border-0 bg-transparent p-0`}
+      } border-0 bg-transparent p-0 text-left`}
       aria-label={`Achievement unlocked: ${achievement.title}. Click to dismiss`}
       type="button"
     >
-      <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 rounded-lg shadow-2xl p-4 pr-6 min-w-[300px] border-2 border-yellow-600">
+      <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 rounded-lg shadow-2xl p-4 pr-5 w-[min(320px,calc(100vw-2rem))] border-2 border-yellow-600">
         <div className="flex items-start gap-3">
           <div className="text-4xl">{achievement.icon}</div>
           <div className="flex-1">

@@ -1,31 +1,36 @@
 {
   "meta": {
     "schema": "resume-v1",
-    "version": "2.2",
+    "version": "3.2",
     "ats_optimized": true,
     "nda_compliant": true
   },
   "personal": {
     "name": "Bruno Maciel Servulo",
-    "title": "Dynamics 365 Technical Architect | Power Platform + Dataverse Specialist",
+    "title": "Dynamics 365 CE Specialist Developer | Dataverse, Plugins, Power Platform & Azure Integrations",
     "email": "bruno.m.servulo@gmail.com",
     "phone": "Available upon request",
     "location": "Brazil",
     "linkedin": "linkedin.com/in/brunoservulo",
+    "github": "github.com/bmsrk",
     "portfolio": "bmsrk.github.io/bmsrk",
     "work_authorization": "Remote - LATAM and US time zones"
   },
-  "professional_summary": "Senior Dynamics 365 Technical Architect with 15+ years designing, building, and optimizing complex Microsoft solutions for enterprise, financial, industrial, and government clients across Latin America. Specialized in Dataverse architecture, high-volume implementations, performance tuning, storage optimization, complex integrations, and delivering reliable, scalable platforms.",
+  "professional_summary": "Dynamics 365 Customer Engagement developer and solution architect with 15+ years of hands-on delivery. Builds C#/.NET plugins and Dataverse custom APIs, Power Apps, Power Automate and Power Pages solutions, and Azure Functions integrations, taking each release through ALM and CI/CD to production. Defines development and integration standards, leads code reviews, mentors developers, and handles advanced troubleshooting and root-cause analysis. Works with Azure DevOps and GitHub Actions, has used XrmToolBox since Dynamics CRM 2011, monitors solutions with Datadog (used extensively in production) and is familiar with OpenTelemetry.",
+  "about_me": [
+    "My career in the Microsoft Dynamics ecosystem began in 2011 as a functional consultant at AlfaPeople, where I moved into full-stack .NET and CRM development within 18 months. Early on, I built a reputation for stepping into complex, at-risk implementations, ultimately helping rescue 15 enterprise CRM projects while delivering 40+ technical and end-user training sessions as a Microsoft Certified Trainer at the time.",
+    "Over the past decade I have progressed from Senior Consultant and Lead Technical Specialist across Latin America (including multi-year enterprise programs at XMS Chile and AX4B, and engagements at Accenture Brasil, Kinix and Zup Innovation) into Dynamics 365 CE development and solution architecture. My work has stayed hands-on: Dataverse plugins and custom APIs, JavaScript and PCF controls, and decoupled Azure Service Bus and Azure Functions integrations handling 50,000+ daily transactions for platforms serving 10,000+ users.",
+    "I follow a pragmatic 'Low-Code first, Pro-Code when it counts' approach, using Power Platform for speed and disciplined C#/.NET, TypeScript and React where enterprise scale demands it. I ship through CI/CD on Azure DevOps and GitHub Actions with Power Platform Solutions ALM, troubleshoot and monitor with Datadog, have relied on XrmToolBox since the Dynamics CRM 2011 days, and I'm familiar with OpenTelemetry. Fluent in Portuguese, English and Spanish, I work remotely with clients and engineering teams across LATAM and US time zones."
+  ],
   "core_competencies": [
-    "Microsoft Dynamics 365",
-    "Power Platform",
-    "Dataverse Architecture",
-    "Azure Cloud Services",
-    "C# and .NET Development",
-    "Enterprise Architecture",
-    "Performance & Storage Optimization",
-    "Complex System Integration",
-    "Technical Leadership"
+    "Dynamics 365 CE: Plugins, Custom APIs & JavaScript",
+    "Dataverse: Data Model, Security & Performance",
+    "Power Apps, Power Automate & Power Pages",
+    "Power Platform ALM & CI/CD",
+    "Azure & Azure Functions Integrations",
+    "C# / .NET Development",
+    "Troubleshooting & Root-Cause Analysis",
+    "Technical Leadership & Code Review"
   ],
   "professional_experience": [
     {
@@ -36,22 +41,45 @@
       "start_date": "October 2025",
       "end_date": "Present",
       "description": "Deliver end-to-end Dynamics 365 Customer Engagement and Power Platform solutions for international enterprise clients.",
-      "achievements": [
-        "Architected secure cloud-native CRM solutions integrating Dynamics 365 with Azure Logic Apps, Functions, and Service Bus",
-        "Conducted technical discovery workshops and solution design sessions with C-level stakeholders",
-        "Implemented DevOps best practices and CI/CD pipelines using Azure DevOps",
-        "Designed custom Power Apps solutions with complex business logic using PCF components and Canvas apps"
+      "highlights": [
+        {
+          "area": "architecture",
+          "text": "Architected secure cloud-native CRM solutions integrating Dynamics 365 with Azure Logic Apps, Functions and Service Bus, defining the integration patterns, Dataverse data model and security roles"
+        },
+        {
+          "area": "architecture",
+          "text": "Led technical discovery workshops and solution design sessions with C-level stakeholders"
+        },
+        {
+          "area": "development",
+          "text": "Developed C#/.NET plugins and Dataverse custom APIs for complex business logic, plus PCF controls (React/TypeScript), canvas apps and Power Pages portals"
+        },
+        {
+          "area": "alm",
+          "text": "Set up ALM with managed solutions and CI/CD pipelines in Azure DevOps and GitHub Actions (Power Platform Build Tools), promoting releases from development to test and production"
+        },
+        {
+          "area": "integration",
+          "text": "Built event-driven integrations between Dynamics 365 and client systems with Azure Functions, Logic Apps and Service Bus"
+        },
+        {
+          "area": "leadership",
+          "text": "Reviewed client developers' code and advised them on Dynamics 365 development standards"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins & Custom APIs (C#/.NET)",
+        "Power Apps",
+        "Power Automate",
+        "Power Pages",
+        "PCF (React/TypeScript)",
         "Azure Functions",
         "Azure Logic Apps",
         "Azure Service Bus",
-        "Power Apps",
-        "Power Automate",
         "Azure DevOps",
-        "C#",
-        ".NET"
+        "GitHub Actions"
       ]
     },
     {
@@ -62,19 +90,45 @@
       "start_date": "March 2025",
       "end_date": "September 2025",
       "description": "Specialized contract engagement for Dynamics 365 implementation in the financial services sector.",
-      "achievements": [
-        "Built custom Dynamics 365 solutions automating complex approval workflows, reducing processing time by 40%",
-        "Developed Azure Function-based middleware for real-time data synchronization with legacy banking systems",
-        "Implemented high-volume Power Automate flows handling 1,000+ daily transactions with 99.9% reliability",
-        "Created custom plugins using C# and .NET for complex business logic and data validation"
+      "highlights": [
+        {
+          "area": "development",
+          "text": "Developed C#/.NET plugins and Dataverse custom APIs for complex business logic and data validation in approval workflows"
+        },
+        {
+          "area": "development",
+          "text": "Built custom Dynamics 365 solutions automating complex approval workflows, reducing processing time by 40%"
+        },
+        {
+          "area": "integration",
+          "text": "Developed Azure Function-based middleware for real-time data synchronization with legacy banking systems"
+        },
+        {
+          "area": "performance",
+          "text": "Implemented high-volume Power Automate flows handling 1,000+ daily transactions with 99.9% reliability"
+        },
+        {
+          "area": "performance",
+          "text": "Monitored and troubleshot integrations in production with Datadog (logs, metrics and alerts), tracing failures to their root cause; used extensively on a financial-services engagement"
+        },
+        {
+          "area": "leadership",
+          "text": "Managed a team of 6 developers on a financial-services engagement, personally writing their user stories and guiding and mentoring them"
+        },
+        {
+          "area": "architecture",
+          "text": "Responsible for the technical design together with the Tech Lead; refactored the MVP solution and rebuilt the permission system from scratch using Dataverse Access Teams"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
-        "Azure Functions",
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins & Custom APIs (C#/.NET)",
         "Power Automate",
-        "C#",
-        ".NET",
-        "API Integration"
+        "Azure Functions",
+        "REST APIs",
+        "Datadog",
+        "Azure DevOps"
       ]
     },
     {
@@ -85,18 +139,33 @@
       "start_date": "January 2025",
       "end_date": "March 2025",
       "description": "Defined technical standards and architecture frameworks for Dynamics 365 practice.",
-      "achievements": [
-        "Established enterprise architecture standards and integration patterns adopted across 5+ concurrent projects",
-        "Created solution design templates and technical governance framework, reducing architecture review time by 50%",
-        "Mentored 8 developers on Azure integration best practices and Dynamics 365 customization",
-        "Defined CI/CD pipeline standards and deployment processes using Azure DevOps"
+      "highlights": [
+        {
+          "area": "architecture",
+          "text": "Established enterprise architecture standards and integration patterns (Azure Functions, Service Bus, Logic Apps, API Management) adopted across 5+ concurrent projects"
+        },
+        {
+          "area": "alm",
+          "text": "Defined ALM and CI/CD standards: solution segmentation with managed and unmanaged solutions, environment strategy and release pipelines in Azure DevOps"
+        },
+        {
+          "area": "leadership",
+          "text": "Mentored 8 developers on Azure integration best practices and Dynamics 365 customization, and ran architecture and code reviews"
+        },
+        {
+          "area": "leadership",
+          "text": "Created solution design templates and a technical governance framework, reducing architecture review time by 50%"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
-        "Azure",
-        "Solution Architecture",
-        "Azure DevOps",
-        "CI/CD"
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Power Platform ALM",
+        "Azure Functions",
+        "Azure Service Bus",
+        "Azure Logic Apps",
+        "Azure API Management",
+        "Azure DevOps"
       ]
     },
     {
@@ -107,21 +176,45 @@
       "start_date": "December 2021",
       "end_date": "September 2024",
       "description": "Led technical delivery for enterprise Dynamics 365 implementations across manufacturing and retail sectors.",
-      "achievements": [
-        "Managed technical team delivering Dynamics 365 Sales and Customer Service solutions for 10,000+ users",
-        "Redesigned data architecture and caching strategies, improving data access speed by 30% and reducing downtime by 20%",
-        "Architected high-volume Azure Service Bus integration with SAP ERP, processing 50,000+ daily transactions",
-        "Conducted code reviews and mentoring, improving team code quality by 35%",
-        "Implemented real-time Power BI dashboards for business intelligence and KPI tracking"
+      "highlights": [
+        {
+          "area": "leadership",
+          "text": "Led the technical team delivering Dynamics 365 Sales and Customer Service solutions for 10,000+ users"
+        },
+        {
+          "area": "leadership",
+          "text": "Conducted code reviews and mentoring, improving team code quality by 35%"
+        },
+        {
+          "area": "architecture",
+          "text": "Designed the target architecture for the legacy CRM modernization: Dataverse data model, security roles and business units, integration and environment strategy"
+        },
+        {
+          "area": "integration",
+          "text": "Architected the high-volume Azure Service Bus integration with SAP ERP, processing 50,000+ daily transactions through decoupled, asynchronous messaging"
+        },
+        {
+          "area": "performance",
+          "text": "Diagnosed the causes of slow data retrieval and downtime in the data model, queries and caching, then redesigned the data architecture and caching strategies: 30% faster data access and 20% less downtime"
+        },
+        {
+          "area": "development",
+          "text": "Developed C#/.NET plugins and real-time Power BI dashboards for business intelligence and KPI tracking"
+        },
+        {
+          "area": "alm",
+          "text": "Managed ALM for the program: managed solutions and release promotion across development, test and production"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
+        "Dynamics 365 Sales & Customer Service",
+        "Dataverse",
+        "Plugins (C#/.NET)",
         "Azure Service Bus",
-        "SAP Integration",
+        "SAP ERP Integration",
         "Power BI",
-        "C#",
-        ".NET",
-        "SQL Server"
+        "SQL Server",
+        "Azure DevOps"
       ]
     },
     {
@@ -131,15 +224,24 @@
       "location": "Brazil",
       "start_date": "October 2021",
       "end_date": "December 2021",
-      "achievements": [
-        "Led technical delivery of Dynamics 365 Customer Service implementation, reducing planned timeline by 30%",
-        "Designed custom plugin architecture using C# for complex business logic",
-        "Established automated testing framework using Azure DevOps"
+      "highlights": [
+        {
+          "area": "leadership",
+          "text": "Led technical delivery of a Dynamics 365 Customer Service implementation, reducing the planned timeline by 30%"
+        },
+        {
+          "area": "development",
+          "text": "Designed a custom plugin architecture in C# for complex business logic"
+        },
+        {
+          "area": "alm",
+          "text": "Established an automated testing framework and build validation with Azure DevOps"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
-        "C#",
-        "Plugin Development",
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins (C#/.NET)",
         "Azure DevOps"
       ]
     },
@@ -150,17 +252,31 @@
       "location": "São Paulo, Brazil",
       "start_date": "March 2021",
       "end_date": "August 2021",
-      "achievements": [
-        "Developed advanced Dynamics 365 Customer Service customizations for telecommunications client",
-        "Created custom Power Apps portal with integrated authentication, reducing support tickets by 25%",
-        "Built JavaScript form validations and business rules, reducing data entry errors by 35%",
-        "Implemented real-time Power BI dashboards for customer service KPIs"
+      "highlights": [
+        {
+          "area": "development",
+          "text": "Developed advanced Dynamics 365 Customer Service customizations for a telecommunications client"
+        },
+        {
+          "area": "development",
+          "text": "Built JavaScript form validations, web resources (HTML/CSS) and business rules, reducing data entry errors by 35%"
+        },
+        {
+          "area": "development",
+          "text": "Created a customer portal (Power Apps Portals) with integrated authentication, reducing support tickets by 25%"
+        },
+        {
+          "area": "development",
+          "text": "Implemented real-time Power BI dashboards for customer service KPIs"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
-        "Power Apps",
+        "Dynamics 365 Customer Service",
+        "Dataverse",
+        "Power Apps Portals",
         "Power BI",
-        "JavaScript"
+        "JavaScript",
+        "HTML/CSS"
       ]
     },
     {
@@ -170,18 +286,35 @@
       "location": "Brazil",
       "start_date": "April 2019",
       "end_date": "March 2021",
-      "achievements": [
-        "Delivered complex Dynamics 365 and Azure integration projects for healthcare and manufacturing clients",
-        "Implemented bidirectional integration with Azure Blob Storage, cutting storage costs by 15%",
-        "Developed high-volume custom workflows and plugins processing 10,000+ records daily",
-        "Created Power Automate flows connecting Dynamics 365 with third-party APIs (DocuSign, SendGrid)"
+      "highlights": [
+        {
+          "area": "integration",
+          "text": "Delivered complex Dynamics 365 and Azure integration projects for healthcare and manufacturing clients"
+        },
+        {
+          "area": "integration",
+          "text": "Implemented bidirectional Azure Blob Storage integration to offload attachments from Dataverse, cutting storage costs by 15%"
+        },
+        {
+          "area": "integration",
+          "text": "Created Power Automate flows connecting Dynamics 365 with third-party APIs (DocuSign, SendGrid)"
+        },
+        {
+          "area": "development",
+          "text": "Developed high-volume C#/.NET plugins and custom workflows processing 10,000+ records daily"
+        },
+        {
+          "area": "performance",
+          "text": "Troubleshot plugin timeouts and bulk-processing bottlenecks, moving heavy logic to asynchronous plugins and batch processing"
+        }
       ],
       "technologies": [
-        "Dynamics 365",
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins (C#/.NET)",
         "Azure Blob Storage",
-        "C#",
         "Power Automate",
-        "API Integration"
+        "REST APIs"
       ]
     },
     {
@@ -191,10 +324,19 @@
       "location": "Brazil",
       "start_date": "June 2018",
       "end_date": "October 2018",
-      "achievements": [
-        "Developed custom sales forecasting module for retail client, improving forecast accuracy by 20%",
-        "Led User Acceptance Testing sessions, resolving 50+ critical issues and training 30+ end users",
-        "Created technical documentation and knowledge transfer materials for client IT team"
+      "highlights": [
+        {
+          "area": "development",
+          "text": "Developed a custom sales forecasting module for a retail client, improving forecast accuracy by 20%"
+        },
+        {
+          "area": "performance",
+          "text": "Led User Acceptance Testing, diagnosing and resolving 50+ critical issues, and trained 30+ end users"
+        },
+        {
+          "area": "leadership",
+          "text": "Created technical documentation and knowledge transfer materials for the client IT team"
+        }
       ],
       "technologies": [
         "Dynamics 365",
@@ -209,16 +351,30 @@
       "location": "Santiago, Chile",
       "start_date": "June 2014",
       "end_date": "May 2018",
-      "achievements": [
-        "Delivered full-lifecycle Dynamics CRM and Dynamics 365 implementations for 8+ enterprise clients across Latin America",
-        "Built customer-facing portals using Power Apps Portals, reducing support call volume by 30%",
-        "Developed custom integrations with SharePoint, Outlook and ERP systems, shortening project timelines by 20%",
-        "Configured workflows, business process flows and security roles for complex organizational structures"
+      "highlights": [
+        {
+          "area": "architecture",
+          "text": "Delivered full-lifecycle Dynamics CRM and Dynamics 365 implementations for 8+ enterprise clients across Latin America: requirements, solution design, development and deployment"
+        },
+        {
+          "area": "development",
+          "text": "Developed C#/.NET plugins, JavaScript form scripts, workflows, business process flows and security roles for complex organizational structures"
+        },
+        {
+          "area": "development",
+          "text": "Built customer-facing portals with Power Apps Portals (HTML, CSS and JavaScript), reducing support call volume by 30%"
+        },
+        {
+          "area": "integration",
+          "text": "Developed custom integrations with SharePoint, Outlook and ERP systems, shortening project timelines by 20%"
+        }
       ],
       "technologies": [
         "Dynamics CRM",
         "Dynamics 365",
         "Power Apps Portals",
+        "C#/.NET Plugins",
+        "JavaScript",
         "SharePoint",
         "ERP Integration"
       ]
@@ -230,11 +386,23 @@
       "location": "Brazil",
       "start_date": "September 2011",
       "end_date": "April 2014",
-      "achievements": [
-        "Progressed from functional consultant to full-stack developer within 18 months",
-        "Rescued 15 at-risk CRM projects through technical problem-solving, saving approximately 10% in project costs",
-        "Conducted 40+ training sessions for clients on Dynamics CRM functionality and customization",
-        "Performed requirements gathering, solution design, configuration and deployment for Dynamics CRM 2011 implementations"
+      "highlights": [
+        {
+          "area": "architecture",
+          "text": "Performed requirements gathering, solution design, configuration and deployment for Dynamics CRM 2011 implementations"
+        },
+        {
+          "area": "development",
+          "text": "Progressed from functional consultant to full-stack developer (.NET) within 18 months"
+        },
+        {
+          "area": "performance",
+          "text": "Rescued 15 at-risk CRM projects through technical problem-solving and root-cause analysis of customizations, plugins and integrations, saving approximately 10% in project costs"
+        },
+        {
+          "area": "leadership",
+          "text": "Conducted 40+ training sessions for clients on Dynamics CRM functionality and customization"
+        }
       ],
       "technologies": [
         "Dynamics CRM 2011",
@@ -253,14 +421,6 @@
   ],
   "certifications": [
     {
-      "name": "Microsoft Certified Dynamics 365 Field Service Functional Consultant Associate",
-      "issuer": "Microsoft"
-    },
-    {
-      "name": "Microsoft Certified Dynamics 365 Customer Service Functional Consultant Associate",
-      "issuer": "Microsoft"
-    },
-    {
       "name": "Microsoft Certified Technology Specialist Dynamics CRM 2011",
       "issuer": "Microsoft"
     },
@@ -271,8 +431,17 @@
     {
       "name": "Microsoft Certified Professional",
       "issuer": "Microsoft"
+    },
+    {
+      "name": "Microsoft Certified Dynamics 365 Field Service Functional Consultant Associate",
+      "issuer": "Microsoft"
+    },
+    {
+      "name": "Microsoft Certified Dynamics 365 Customer Service Functional Consultant Associate",
+      "issuer": "Microsoft"
     }
   ],
+  "certifications_note": "Previously held (not currently renewed)",
   "languages": [
     {
       "language": "Portuguese",
@@ -289,60 +458,427 @@
   ],
   "key_projects": [
     {
-      "project_name": "Multi-Country CRM Modernization",
-      "role": "Lead Architect",
-      "client_industry": "Manufacturing",
+      "project_name": "Multi-Country CRM Modernization & SAP Integration",
+      "role": "Lead Technical Specialist",
+      "client_industry": "Manufacturing & Retail",
       "location": "Latin America",
-      "year": "2022-2024",
-      "description": "Orchestrated migration and modernization of legacy CRM to Dynamics 365 for 10,000+ users across multiple countries",
-      "technologies": ["Dynamics 365 Sales", "Azure Service Bus", "React", "C#", "SQL Server"],
-      "key_results": ["Reduced system downtime by 20%", "Improved data access speed by 30%", "Unified data across 3 countries"]
+      "year": "2022–2024",
+      "description": "Migration and modernization of a legacy CRM to Dynamics 365 Sales & Customer Service for 10,000+ users across 3 countries, with high-volume SAP ERP integration.",
+      "challenge": "Fragmented regional CRM instances, slow data retrieval under high concurrency, and brittle point-to-point ERP synchronizations causing operational downtime.",
+      "solution": "Redesigned the Dataverse data architecture and caching strategies, replaced point-to-point ERP syncs with a decoupled Azure Service Bus integration, and delivered real-time Power BI dashboards.",
+      "technologies": [
+        "Dynamics 365 Sales & Customer Service",
+        "Dataverse",
+        "Azure Service Bus",
+        "SAP ERP Integration",
+        "Power BI",
+        "C#/.NET Plugins",
+        "SQL Server"
+      ],
+      "key_results": [
+        "Processed 50,000+ daily SAP ERP transactions reliably",
+        "Improved data access speed by 30% and cut downtime by 20%",
+        "Unified CRM operations for 10,000+ users across 3 countries"
+      ]
     },
     {
-      "project_name": "Financial Services Legacy Integration",
-      "role": "Senior Developer",
+      "project_name": "Financial Services Workflow & Mainframe Middleware",
+      "role": "Dynamics Developer Specialist",
       "client_industry": "Financial Services",
       "location": "Brazil",
       "year": "2025",
-      "description": "Developed high-performance middleware to synchronize sensitive financial data between Dynamics 365 and mainframe systems",
-      "technologies": ["Azure Functions", ".NET Core", "Dynamics 365", "API Integration"],
-      "key_results": ["Processed 1,000+ daily transactions", "Achieved 99.9% system reliability", "Secured PII data transfer"]
+      "description": "High-reliability middleware and automated approval workflows synchronizing sensitive financial records between Dynamics 365 and legacy banking systems.",
+      "challenge": "Manual multi-stage approval bottlenecks and strict PII security requirements when synchronizing real-time data with legacy banking infrastructure.",
+      "solution": "Built Azure Function-based middleware for real-time synchronization, C#/.NET plugins and custom APIs for validation and approval logic, high-volume Power Automate flows, and Datadog monitoring.",
+      "technologies": [
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins & Custom APIs (C#/.NET)",
+        "Azure Functions",
+        "Power Automate",
+        "REST APIs",
+        "Datadog"
+      ],
+      "key_results": [
+        "Reduced complex approval processing time by 40%",
+        "Handled 1,000+ daily transactions at 99.9% reliability",
+        "Secured end-to-end PII data synchronization"
+      ]
+    },
+    {
+      "project_name": "Cloud-Native CRM & Custom PCF Component Suite",
+      "role": "Dynamics 365 Specialist",
+      "client_industry": "International Enterprise",
+      "location": "Remote",
+      "year": "2025–Present",
+      "description": "End-to-end Dynamics 365 Customer Engagement architecture combining Azure event-driven integration with custom React/TypeScript PCF components and Canvas apps.",
+      "challenge": "International enterprise stakeholders required modern, tailored CRM UX beyond out-of-the-box forms alongside resilient cloud-native backend orchestration.",
+      "solution": "Led discovery and solution design sessions with C-level stakeholders, architected Azure Logic Apps, Functions and Service Bus integrations, delivered PCF controls and Power Pages portals, and set up CI/CD in Azure DevOps and GitHub Actions.",
+      "technologies": [
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins & Custom APIs (C#/.NET)",
+        "Power Apps",
+        "Power Pages",
+        "PCF (React/TypeScript)",
+        "Azure Functions",
+        "Azure Logic Apps",
+        "Azure Service Bus",
+        "Azure DevOps",
+        "GitHub Actions"
+      ],
+      "key_results": [
+        "Delivered custom PCF controls & Canvas apps for complex workflows",
+        "Established automated CI/CD deployment governance",
+        "Aligned C-level business goals with scalable Dataverse design"
+      ]
+    },
+    {
+      "project_name": "Enterprise D365 Architecture & DevOps Governance",
+      "role": "Senior Solutions Architect",
+      "client_industry": "Enterprise Consulting",
+      "location": "Brazil",
+      "year": "2025",
+      "description": "Established reusable Dynamics 365 architecture blueprints, Azure integration patterns, and automated CI/CD standards across a multi-project delivery practice.",
+      "challenge": "Inconsistent solution design reviews, manual deployments, and duplicated integration patterns slowing delivery across concurrent client engagements.",
+      "solution": "Created solution design templates and a technical governance framework, defined CI/CD pipeline standards and deployment processes in Azure DevOps, and mentored 8 developers on Azure integration best practices.",
+      "technologies": [
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Power Platform ALM",
+        "Azure Functions",
+        "Azure Service Bus",
+        "Azure Logic Apps",
+        "Azure DevOps"
+      ],
+      "key_results": [
+        "Adopted across 5+ concurrent enterprise projects",
+        "Cut architecture review turnaround time by 50%",
+        "Upskilled and mentored 8 Dynamics & Azure engineers"
+      ]
+    },
+    {
+      "project_name": "Dataverse Storage Optimization & Blob Offloading",
+      "role": "Senior Developer",
+      "client_industry": "Healthcare & Manufacturing",
+      "location": "Brazil",
+      "year": "2019–2021",
+      "description": "Bidirectional Dynamics 365 to Azure Blob Storage offloading and high-volume API integrations with DocuSign and SendGrid.",
+      "challenge": "Rapidly growing Dataverse attachment capacity drove escalating license storage costs while high-volume daily processing strained synchronous workflows.",
+      "solution": "Implemented bidirectional Azure Blob Storage integration, high-volume C# plugins and workflows, and Power Automate flows to DocuSign and SendGrid.",
+      "technologies": [
+        "Dynamics 365 CE",
+        "Dataverse",
+        "Plugins (C#/.NET)",
+        "Azure Blob Storage",
+        "Power Automate",
+        "REST APIs"
+      ],
+      "key_results": [
+        "Cut Dataverse storage costs by 15%",
+        "Processed 10,000+ records daily via custom workflows & plugins",
+        "Automated document signing and notifications with DocuSign & SendGrid"
+      ]
+    },
+    {
+      "project_name": "Self-Service Customer Portals & Service Analytics",
+      "role": "Senior Developer & Consultant",
+      "client_industry": "Telecommunications",
+      "location": "Brazil & Chile",
+      "year": "2018–2021",
+      "description": "Authenticated Power Apps Portals, client-side data quality rules, and real-time Power BI KPI dashboards for high-volume customer service teams.",
+      "challenge": "High inbound support call and ticket volume compounded by inconsistent agent data entry and limited real-time visibility into service SLAs.",
+      "solution": "Built authenticated customer portals, JavaScript form validations and business rules, and real-time Power BI KPI dashboards.",
+      "technologies": [
+        "Dynamics 365 Customer Service",
+        "Dataverse",
+        "Power Apps Portals",
+        "Power BI",
+        "JavaScript",
+        "HTML/CSS",
+        "SharePoint"
+      ],
+      "key_results": [
+        "Reduced support ticket and call volume by 25–30%",
+        "Lowered CRM data entry errors by 35%",
+        "Delivered real-time executive KPI visibility in Power BI"
+      ]
     }
   ],
   "technical_skills": {
-    "primary_technologies": [
-      "Microsoft Dynamics 365",
-      "Power Platform (Power Apps, Power Automate, Power BI, Power Pages)",
-      "Azure Cloud Services (Functions, Logic Apps, Service Bus, API Management)",
-      "C# and .NET Development",
-      "SQL Server and Database Design"
+    "Architecture": [
+      "Dynamics 365 CE solution design",
+      "Azure integration patterns",
+      "Enterprise security and performance",
+      "Solution templates and governance"
     ],
-    "integration_expertise": [
-      "REST and SOAP APIs",
-      "Azure Service Bus",
-      "SAP Integration",
-      "ERP Systems",
-      "Legacy System Integration",
-      "Third-party API Integration"
+    "Development": [
+      "C#/.NET plugins and Custom APIs",
+      "SQL Server",
+      "Dataverse customization",
+      "JavaScript, HTML and CSS",
+      "PCF controls",
+      "Power Apps",
+      "Power Automate",
+      "Power Pages"
     ],
-    "development_tools": [
-      "Visual Studio",
+    "ALM & CI/CD": [
+      "Power Platform Solutions",
+      "Environment promotion",
       "Azure DevOps",
-      "Git",
-      "CI/CD Pipelines"
+      "GitHub Actions",
+      "Power Platform Build Tools",
+      "Git and Visual Studio"
     ],
-    "methodologies": [
-      "Agile and Scrum",
-      "DevOps Practices",
-      "Solution Architecture",
-      "Enterprise Architecture"
+    "Azure & API Integration": [
+      "Azure Functions",
+      "Logic Apps",
+      "Service Bus",
+      "Blob Storage",
+      "API Management",
+      "REST and SOAP APIs",
+      "SAP and enterprise integrations"
+    ],
+    "Performance & Troubleshooting": [
+      "Troubleshooting and root-cause analysis",
+      "Datadog monitoring",
+      "OpenTelemetry",
+      "XrmToolBox"
+    ],
+    "Technical Leadership": [
+      "Code and architecture reviews",
+      "Mentoring developers",
+      "Automated testing"
     ]
   },
   "skill_metadata": {
-    "Microsoft Dynamics 365": { "description": "Comprehensive expertise in the Dynamics 365 suite including Sales, Customer Service, Field Service, and Customer Insights. Deep knowledge of configuration, customization, and integration patterns.", "learn_url": "https://learn.microsoft.com/en-us/dynamics365/" },
-    "Dynamics 365": { "description": "Suite of intelligent business applications for CRM and relationship management.", "learn_url": "https://learn.microsoft.com/en-us/dynamics365/customer-engagement/guidance/server/introduction" },
-    "Power Platform": { "description": "Advanced skills in Power Apps, Power Automate, Power BI, and Power Pages. Expert in low-code/no-code solutions and custom component development.", "learn_url": "https://learn.microsoft.com/en-us/power-platform/" },
-    "Azure Cloud Services": { "description": "Proficient in Azure services including Logic Apps, Functions, Service Bus, API Management, DevOps, and App Services.", "learn_url": "https://learn.microsoft.com/en-us/azure/" },
-    "C# and .NET Development": { "description": "Advanced development capabilities in C#, .NET, JavaScript, TypeScript, and React. Experience building plugins, custom workflows, PCF components, and web resources.", "learn_url": "https://learn.microsoft.com/en-us/dotnet/" }
+    "Dynamics 365 CE: Plugins, Custom APIs & JavaScript": {
+      "description": "Hands-on development on Dynamics 365 Customer Engagement since Dynamics CRM 2011: C#/.NET plugins and custom APIs, JavaScript form scripts and web resources, business rules, business process flows and security roles.",
+      "learn_url": "https://learn.microsoft.com/en-us/dynamics365/"
+    },
+    "Dataverse: Data Model, Security & Performance": {
+      "description": "Dataverse data modelling, security roles, business units, indexing and caching strategies, and storage offloading for environments serving 10,000+ users.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro"
+    },
+    "Power Apps, Power Automate & Power Pages": {
+      "description": "Model-driven and canvas apps, PCF controls, cloud flows handling 1,000+ daily transactions, and customer-facing portals built on Power Apps Portals and Power Pages.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/"
+    },
+    "Power Platform ALM & CI/CD": {
+      "description": "Managed and unmanaged solutions, solution segmentation, patches, environment promotion from development to production, and automated pipelines on Azure DevOps and GitHub Actions.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/alm/"
+    },
+    "Azure & Azure Functions Integrations": {
+      "description": "Event-driven integrations between Dynamics 365 and SAP, banking and legacy systems using Azure Functions, Logic Apps, Service Bus, Blob Storage and API Management.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/"
+    },
+    "C# / .NET Development": {
+      "description": "Plugins, custom APIs, Azure Functions middleware and high-volume workflows in C#/.NET, plus TypeScript and React PCF controls.",
+      "learn_url": "https://learn.microsoft.com/en-us/dotnet/"
+    },
+    "Troubleshooting & Root-Cause Analysis": {
+      "description": "Advanced troubleshooting of plugins, integrations and performance issues, finding the root cause before the fix, with monitoring in Datadog.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/"
+    },
+    "Technical Leadership & Code Review": {
+      "description": "Technical guidance for development teams, code reviews, development and integration standards, and mentoring of 8+ developers.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/center-of-excellence"
+    },
+    "Dynamics 365 CE solution design: data model, security roles and business units, integration patterns": {
+      "description": "Solution design for Dynamics 365 Customer Engagement: data model, security roles, business units and integration patterns, from discovery workshops with stakeholders to technical design.",
+      "learn_url": "https://learn.microsoft.com/en-us/dynamics365/"
+    },
+    "Integration patterns with Azure Functions, Service Bus, Logic Apps and API Management": {
+      "description": "Integration patterns between Dynamics 365 and enterprise systems: serverless processing, decoupled messaging, orchestration and API management.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    },
+    "Scalability, security and performance for 10,000+ user platforms": {
+      "description": "Solutions designed to stay secure and fast at enterprise scale, including a 10,000+ user CRM platform with 30% faster data access and 20% less downtime.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage"
+    },
+    "Solution design templates and technical governance": {
+      "description": "Solution design templates and a technical governance framework that cut architecture review time by 50% across 5+ projects.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    },
+    "C#/.NET plugin and Custom API development; SQL Server": {
+      "description": "Server-side logic in C#/.NET: plugins and custom APIs for complex business logic and validation, including architectures processing 10,000+ records daily.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/"
+    },
+    "Dataverse customization": {
+      "description": "Business rules, business process flows, security roles and workflows configured for complex organizational structures.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/data-platform-intro"
+    },
+    "JavaScript, HTML & CSS": {
+      "description": "Client-side development for model-driven apps and portals: form scripts, web resources and portal customizations.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/"
+    },
+    "PCF controls": {
+      "description": "Custom components for Power Apps built with TypeScript and React.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/component-framework/"
+    },
+    "Power Platform Solutions": {
+      "description": "Managed and unmanaged solutions, solution segmentation and patches.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/alm/"
+    },
+    "Environment promotion from development to test and production": {
+      "description": "Promoting solutions and releases from development to test and production through automated pipelines.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/alm/"
+    },
+    "Azure DevOps and GitHub Actions pipelines": {
+      "description": "Build and release pipelines on both Azure DevOps and GitHub Actions, with standards defined for multi-project teams.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/"
+    },
+    "Power Platform Build Tools": {
+      "description": "Automated solution export, build and deployment with Power Platform Build Tools and pac CLI inside CI/CD pipelines.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/alm/devops-build-tools"
+    },
+    "Git, GitHub and Visual Studio": {
+      "description": "Version control with Git and GitHub, and Visual Studio as the IDE for C#/.NET plugin and Azure development.",
+      "learn_url": "https://docs.github.com/en/get-started"
+    },
+    "Azure Functions, Logic Apps, Service Bus, Blob Storage and API Management": {
+      "description": "Azure services used for serverless middleware, orchestration, messaging and storage in Dynamics 365 integrations.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/"
+    },
+    "REST & SOAP APIs": {
+      "description": "Designing and consuming REST and SOAP APIs for CRM, ERP and third-party integrations.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    },
+    "SAP ERP, legacy banking systems, SharePoint, Outlook, DocuSign and SendGrid": {
+      "description": "Systems integrated with Dynamics 365, from SAP ERP and legacy banking systems to SharePoint, Outlook, DocuSign and SendGrid.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/integration/sap-integration"
+    },
+    "Monitoring with Datadog": {
+      "description": "Monitoring and observability for Dynamics 365 solutions: logs, metrics and alerts to trace failures to their root cause. Used extensively on a financial-services engagement and on other projects.",
+      "learn_url": "https://docs.datadoghq.com/"
+    },
+    "OpenTelemetry": {
+      "description": "Familiar with OpenTelemetry for collecting traces, metrics and logs.",
+      "learn_url": "https://opentelemetry.io/docs/"
+    },
+    "XrmToolBox since Dynamics CRM 2011": {
+      "description": "Part of my toolkit since the Dynamics CRM 2011 version, including Plugin Trace Viewer and FetchXML Builder.",
+      "learn_url": "https://www.xrmtoolbox.com/"
+    },
+    "Code reviews, architecture reviews and development standards": {
+      "description": "Code reviews and mentoring that improved team code quality by 35%, plus development and integration standards adopted across 5+ projects.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/center-of-excellence"
+    },
+    "Mentoring and technical guidance for developers": {
+      "description": "Mentoring 8 developers on Azure integration best practices and Dynamics 365 customization, plus 40+ technical training sessions.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/center-of-excellence"
+    },
+    "Automated testing framework": {
+      "description": "Established an automated testing framework with Azure DevOps.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/devops/test/"
+    },
+    "Dynamics 365 CE solution design": {
+      "description": "Solution design for Dynamics 365 Customer Engagement: data model, security roles, business units and integration patterns, from discovery workshops with stakeholders to technical design.",
+      "learn_url": "https://learn.microsoft.com/en-us/dynamics365/"
+    },
+    "Azure integration patterns": {
+      "description": "Integration patterns between Dynamics 365 and enterprise systems: serverless processing, decoupled messaging, orchestration and API management.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    },
+    "Enterprise security and performance": {
+      "description": "Solutions designed to stay secure and fast at enterprise scale, including a 10,000+ user CRM platform with 30% faster data access and 20% less downtime.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage"
+    },
+    "Solution templates and governance": {
+      "description": "Solution design templates and a technical governance framework that cut architecture review time by 50% across 5+ projects.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    },
+    "C#/.NET plugins and Custom APIs": {
+      "description": "Server-side logic in C#/.NET: plugins and custom APIs for complex business logic and validation, including architectures processing 10,000+ records daily.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/"
+    },
+    "SQL Server": {
+      "description": "Relational data design and querying that supports Dynamics 365 and Dataverse workloads.",
+      "learn_url": "https://learn.microsoft.com/en-us/sql/sql-server/"
+    },
+    "JavaScript, HTML and CSS": {
+      "description": "Client-side development for model-driven apps and portals: form scripts, web resources and portal customizations.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/model-driven-apps/"
+    },
+    "Power Apps": {
+      "description": "Model-driven and canvas apps for Dynamics 365 and Power Platform solutions.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/"
+    },
+    "Power Automate": {
+      "description": "Cloud flows handling high-volume processes, including 1,000+ daily transactions.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-automate/"
+    },
+    "Power Pages": {
+      "description": "Customer-facing portals built on Power Apps Portals and Power Pages.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-pages/"
+    },
+    "Environment promotion": {
+      "description": "Promoting solutions and releases from development to test and production through automated pipelines.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/alm/"
+    },
+    "Azure DevOps": {
+      "description": "Build and release pipelines, boards and test automation on Azure DevOps.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/devops/"
+    },
+    "GitHub Actions": {
+      "description": "CI/CD pipelines on GitHub Actions, including Power Platform Build Tools.",
+      "learn_url": "https://docs.github.com/en/actions"
+    },
+    "Git and Visual Studio": {
+      "description": "Version control with Git and GitHub, and Visual Studio as the IDE for C#/.NET plugin and Azure development.",
+      "learn_url": "https://docs.github.com/en/get-started"
+    },
+    "Azure Functions": {
+      "description": "Serverless middleware for Dynamics 365 integrations, including banking and SAP workloads.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/azure-functions/"
+    },
+    "Logic Apps": {
+      "description": "Orchestration of Dynamics 365 and enterprise integrations with Azure Logic Apps.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/logic-apps/"
+    },
+    "Service Bus": {
+      "description": "Decoupled messaging for high-volume Dynamics 365 integrations, including 50,000+ daily SAP transactions.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/"
+    },
+    "Blob Storage": {
+      "description": "Azure Blob Storage offloading for Dataverse attachments, cutting storage costs by 15%.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/storage/blobs/"
+    },
+    "API Management": {
+      "description": "API Management in front of Dynamics 365 and Azure integration endpoints.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/api-management/"
+    },
+    "REST and SOAP APIs": {
+      "description": "Designing and consuming REST and SOAP APIs for CRM, ERP and third-party integrations.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+    },
+    "SAP and enterprise integrations": {
+      "description": "Systems integrated with Dynamics 365, from SAP ERP and legacy banking systems to SharePoint, Outlook, DocuSign and SendGrid.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/integration/sap-integration"
+    },
+    "Troubleshooting and root-cause analysis": {
+      "description": "Advanced troubleshooting of plugins, integrations and performance issues, finding the root cause before the fix.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/"
+    },
+    "Datadog monitoring": {
+      "description": "Monitoring and observability for Dynamics 365 solutions: logs, metrics and alerts to trace failures to their root cause. Used extensively on a financial-services engagement and on other projects.",
+      "learn_url": "https://docs.datadoghq.com/"
+    },
+    "XrmToolBox": {
+      "description": "Part of my toolkit since the Dynamics CRM 2011 version, including Plugin Trace Viewer and FetchXML Builder.",
+      "learn_url": "https://www.xrmtoolbox.com/"
+    },
+    "Code and architecture reviews": {
+      "description": "Code reviews and mentoring that improved team code quality by 35%, plus development and integration standards adopted across 5+ projects.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/center-of-excellence"
+    },
+    "Mentoring developers": {
+      "description": "Mentoring 8 developers on Azure integration best practices and Dynamics 365 customization, plus 40+ technical training sessions.",
+      "learn_url": "https://learn.microsoft.com/en-us/power-platform/guidance/adoption/center-of-excellence"
+    },
+    "Automated testing": {
+      "description": "Established an automated testing framework with Azure DevOps.",
+      "learn_url": "https://learn.microsoft.com/en-us/azure/devops/test/"
+    }
   }
 }

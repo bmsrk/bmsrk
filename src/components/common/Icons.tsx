@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useId } from 'react';
 
 // Common Props
 interface IconProps {
@@ -255,6 +255,7 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
   className = "", 
   size = 'md' 
 }) => {
+  const uid = useId().replace(/:/g, '');
   const sizeClasses = {
     sm: 'w-4 h-4',
     md: 'w-6 h-6',
@@ -274,56 +275,55 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
     >
       <style>
         {`
-          @keyframes gentleBob {
+          @keyframes clippyBob-${uid} {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
           }
           
-          @keyframes blink {
-            0%, 100% { 
-              transform: scaleY(1);
-            }
-            49%, 51% { 
-              transform: scaleY(0.05);
-            }
+          @keyframes clippyBlink-${uid} {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.08); }
           }
           
-          @keyframes subtleEyeMove {
+          @keyframes clippyEyeMove-${uid} {
             0%, 40%, 100% { transform: translate(0, 0); }
             20% { transform: translate(-2px, -1px); }
           }
           
-          @keyframes shadowBreathe {
+          @keyframes clippyShadow-${uid} {
             0%, 100% { opacity: 0.25; transform: scale(1) translateY(0); }
             50% { opacity: 0.35; transform: scale(1.1) translateY(3px); }
           }
           
-          #clippy-container {
-            animation: gentleBob 3.5s ease-in-out infinite;
+          .clippy-container-${uid} {
+            animation: clippyBob-${uid} 3.5s ease-in-out infinite;
           }
           
-          .eye-white {
-            animation: blink 6s ease-in-out infinite;
+          .clippy-eye-${uid} {
+            animation: clippyBlink-${uid} 5.5s ease-in-out infinite;
+            transform-box: fill-box;
             transform-origin: center;
           }
           
-          .pupil {
-            animation: subtleEyeMove 7s ease-in-out infinite;
+          .clippy-pupil-${uid} {
+            animation: clippyEyeMove-${uid} 7s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
           }
           
-          #ground-shadow {
-            animation: shadowBreathe 3.5s ease-in-out infinite;
+          .clippy-shadow-${uid} {
+            animation: clippyShadow-${uid} 3.5s ease-in-out infinite;
           }
         `}
       </style>
       <defs>
-        <radialGradient id="shadowGrad" cx="50%" cy="50%">
+        <radialGradient id={`${uid}-shadowGrad`} cx="50%" cy="50%">
           <stop offset="0%" style={{ stopColor: "#000000", stopOpacity: 0.4 }} />
           <stop offset="50%" style={{ stopColor: "#000000", stopOpacity: 0.2 }} />
           <stop offset="100%" style={{ stopColor: "#000000", stopOpacity: 0 }} />
         </radialGradient>
         
-        <filter id="bodyShadow">
+        <filter id={`${uid}-bodyShadow`}>
           <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
           <feOffset dx="5" dy="18" result="offsetblur"/>
           <feComponentTransfer>
@@ -334,7 +334,7 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
-        <filter id="filter0_d_2_45" x="-1.43051e-05" y="1.90735e-06" width="498.648" height="831.106" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+        <filter id={`${uid}-filter0`} x="-1.43051e-05" y="1.90735e-06" width="498.648" height="831.106" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feFlood floodOpacity="0" result="BackgroundImageFix"/>
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
           <feOffset dx="9.9115" dy="24.7788"/>
@@ -343,7 +343,7 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
           <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_45"/>
           <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2_45" result="shape"/>
         </filter>
-        <filter id="filter1_ii_2_45" x="73.4382" y="16.9375" width="369.662" height="755.515" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+        <filter id={`${uid}-filter1`} x="73.4382" y="16.9375" width="369.662" height="755.515" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feFlood floodOpacity="0" result="BackgroundImageFix"/>
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
@@ -359,7 +359,7 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
           <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.35 0"/>
           <feBlend mode="normal" in2="effect1_innerShadow_2_45" result="effect2_innerShadow_2_45"/>
         </filter>
-        <filter id="filter3_ii_2_45" x="99.6641" y="60.0574" width="301.71" height="154.415" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+        <filter id={`${uid}-filter3`} x="99.6641" y="60.0574" width="301.71" height="154.415" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feFlood floodOpacity="0" result="BackgroundImageFix"/>
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
@@ -375,7 +375,7 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
           <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
           <feBlend mode="normal" in2="effect1_innerShadow_2_45" result="effect2_innerShadow_2_45"/>
         </filter>
-        <filter id="filter5_ii_2_45" x="0.43948" y="140.725" width="394.866" height="224.597" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+        <filter id={`${uid}-filter5`} x="0.43948" y="140.725" width="394.866" height="224.597" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feFlood floodOpacity="0" result="BackgroundImageFix"/>
           <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
@@ -391,7 +391,7 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
           <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
           <feBlend mode="normal" in2="effect1_innerShadow_2_45" result="effect2_innerShadow_2_45"/>
         </filter>
-        <filter id="filter6_d_2_45" x="57.3823" y="163.876" width="322.987" height="198.833" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+        <filter id={`${uid}-filter6`} x="57.3823" y="163.876" width="322.987" height="198.833" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
           <feFlood floodOpacity="0" result="BackgroundImageFix"/>
           <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
           <feOffset dy="7.8413"/>
@@ -402,28 +402,30 @@ export const ClippyIcon: React.FC<IconProps & { size?: 'sm' | 'md' | 'lg' | 'xl'
         </filter>
       </defs>
 
-      <ellipse id="ground-shadow" cx="249" cy="800" rx="160" ry="28" fill="url(#shadowGrad)"/>
+      <ellipse className={`clippy-shadow-${uid}`} cx="249" cy="800" rx="160" ry="28" fill={`url(#${uid}-shadowGrad)`}/>
 
-      <g id="clippy-container" filter="url(#bodyShadow)">
-        <g filter="url(#filter0_d_2_45)">
-          <g filter="url(#filter1_ii_2_45)" id="clippy-body">
+      <g className={`clippy-container-${uid}`} filter={`url(#${uid}-bodyShadow)`}>
+        <g filter={`url(#${uid}-filter0)`}>
+          <g filter={`url(#${uid}-filter1)`}>
             <path fillRule="evenodd" clipRule="evenodd" d="M204.784 38.5584C232.42 23.3817 263.473 20.2054 295.643 31.7146C325.641 42.4464 345.603 59.6103 356.088 82.9437C366.198 105.443 366.231 130.976 362.507 156.204C358.77 181.519 350.822 209.025 342.728 236.388C342.16 238.31 341.59 240.234 341.019 242.159C333.336 268.088 325.604 294.181 320.247 320.341C308.183 379.24 314.978 430.685 320.657 473.676C321.619 480.964 322.55 488.009 323.351 494.806C325.949 516.849 327.735 539.867 320.717 558.135C316.886 568.107 310.459 576.766 300.761 583.099C291.384 589.223 280.078 592.44 267.468 593.742C242.952 596.273 223.661 585.774 209.954 569.328C196.896 553.659 188.623 532.468 183.298 510.985C172.594 467.801 172.064 416.138 175.571 382.787C176.649 372.533 185.836 365.094 196.09 366.172C206.345 367.25 213.784 376.437 212.706 386.691C209.522 416.973 210.144 464.094 219.541 502.001C224.266 521.064 230.782 535.996 238.638 545.422C245.845 554.07 253.594 557.636 263.633 556.6C272.493 555.685 277.498 553.695 280.344 551.836C282.869 550.187 284.576 548.089 285.861 544.744C289.075 536.379 289.02 522.524 286.268 499.177C285.542 493.015 284.661 486.415 283.725 479.409C277.996 436.51 270.237 378.414 283.666 312.848C289.362 285.039 297.537 257.463 305.133 231.839C305.733 229.812 306.33 227.798 306.923 225.796C315.137 198.025 322.279 173.028 325.568 150.751C328.869 128.385 327.865 111.237 322.029 98.2476C316.567 86.0925 305.675 74.9608 283.065 66.8719C261.093 59.0113 241.154 61.1847 222.758 71.2875C203.754 81.7234 185.397 101.243 169.295 129.568C137.07 186.258 116.659 273.416 116.659 373.07C116.659 470.802 134.914 563.511 166.904 628.629C199.266 694.503 241.839 725.916 289.659 718.231C315.424 714.091 332.347 705.062 343.769 693.777C355.271 682.413 362.593 667.376 366.71 648.892C375.185 610.843 369.237 563.047 362.8 515.263C349.93 419.728 382.425 363.903 407.782 340.275C415.325 333.245 427.139 333.662 434.168 341.206C441.198 348.749 440.781 360.563 433.237 367.592C417.52 382.237 388.405 425.65 399.805 510.278C406.007 556.31 413.361 611.197 403.157 657.01C397.934 680.457 387.922 702.644 370.013 720.339C352.025 738.112 327.461 749.975 295.583 755.098C222.984 766.764 168.24 716.03 133.391 645.094C98.1705 573.402 79.3192 474.639 79.3192 373.07C79.3192 269.224 100.448 175.124 136.834 111.115C155.038 79.0916 177.755 53.4019 204.784 38.5584Z" fill="#A2A1A7" stroke="#000000" strokeWidth="2" strokeLinejoin="round"/>
           </g>
-          <g filter="url(#filter3_ii_2_45)">
-            <g className="eyebrow">
+          <g filter={`url(#${uid}-filter3)`}>
+            <g>
               <path fillRule="evenodd" clipRule="evenodd" d="M164.556 68.0796C180.238 68.8804 196.206 72.3434 208.551 78.2076C218.796 83.0741 223.156 95.3245 218.29 105.57C213.423 115.815 201.173 120.175 190.928 115.308C184.603 112.304 174.2 109.699 162.461 109.1C150.709 108.5 139.858 110.025 132.216 113.3C121.791 117.768 109.718 112.939 105.25 102.514C100.783 92.0884 105.612 80.0154 116.037 75.5476C131.266 69.021 148.886 67.2795 164.556 68.0796ZM289.821 146.233C289.821 134.891 299.016 125.696 310.358 125.696C325.547 125.696 342.632 130.954 357.374 138.291C372.183 145.663 387.302 156.462 397.311 169.912C404.083 179.011 402.196 191.876 393.097 198.648C383.998 205.419 371.132 203.532 364.361 194.433C359.434 187.813 350.283 180.642 339.071 175.062C327.792 169.447 317.106 166.77 310.358 166.77C299.016 166.77 289.821 157.575 289.821 146.233Z" fill="#49383E" stroke="#000000" strokeWidth="1.5"/>
             </g>
           </g>
-          <g filter="url(#filter5_ii_2_45)">
-            <path className="eye-white" d="M395.305 280.189C395.305 325.042 358.945 361.402 314.092 361.402C269.239 361.402 232.878 325.042 232.878 280.189C232.878 235.336 269.239 198.975 314.092 198.975C358.945 198.975 395.305 235.336 395.305 280.189Z" fill="#E3E3E3" stroke="#000000" strokeWidth="2"/>
-            <path className="eye-white" d="M202.073 229.78C202.073 274.633 165.712 310.994 120.86 310.994C76.0065 310.994 39.646 274.633 39.646 229.78C39.646 184.927 76.0065 148.567 120.86 148.567C165.712 148.567 202.073 184.927 202.073 229.78Z" fill="#E3E3E3" stroke="#000000" strokeWidth="2"/>
-          </g>
-          <g filter="url(#filter6_d_2_45)">
-            <g id="leftPupil" className="pupil">
-              <circle cx="132" cy="245" r="28" fill="#3D2A2C" stroke="#000000" strokeWidth="1.5"/>
+          <g filter={`url(#${uid}-filter5)`}>
+            <g className={`clippy-eye-${uid}`}>
+              <path d="M202.073 229.78C202.073 274.633 165.712 310.994 120.86 310.994C76.0065 310.994 39.646 274.633 39.646 229.78C39.646 184.927 76.0065 148.567 120.86 148.567C165.712 148.567 202.073 184.927 202.073 229.78Z" fill="#E3E3E3" stroke="#000000" strokeWidth="2"/>
+              <g className={`clippy-pupil-${uid}`}>
+                <circle cx="132" cy="245" r="28" fill="#3D2A2C" stroke="#000000" strokeWidth="1.5"/>
+              </g>
             </g>
-            <g id="rightPupil" className="pupil">
-              <circle cx="305" cy="295" r="28" fill="#3D2A2C" stroke="#000000" strokeWidth="1.5"/>
+            <g className={`clippy-eye-${uid}`}>
+              <path d="M395.305 280.189C395.305 325.042 358.945 361.402 314.092 361.402C269.239 361.402 232.878 325.042 232.878 280.189C232.878 235.336 269.239 198.975 314.092 198.975C358.945 198.975 395.305 235.336 395.305 280.189Z" fill="#E3E3E3" stroke="#000000" strokeWidth="2"/>
+              <g className={`clippy-pupil-${uid}`}>
+                <circle cx="305" cy="295" r="28" fill="#3D2A2C" stroke="#000000" strokeWidth="1.5"/>
+              </g>
             </g>
           </g>
         </g>

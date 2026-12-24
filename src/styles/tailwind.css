@@ -1,0 +1,9 @@
+/*
+ * Tailwind is compiled when the site builds, from the utility classes found in
+ * index.html and src/ (see tailwind.config.js). The theme is the one in that
+ * file; hand-written rules belong in custom.css.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
