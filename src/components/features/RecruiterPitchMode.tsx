@@ -30,7 +30,7 @@ const RECRUITER_PITCH_STEPS: PitchStep[] = [
       'Hands-on Dynamics 365 CE developer for 15+ years: plugins, Dataverse, Power Platform and Azure integrations, on platforms serving 10,000+ users in finance, manufacturing, retail, healthcare, and telecom.',
     tab: 'summary',
     scrollToSelector: 'main',
-    tip: 'Proven track record with measurable business impact.',
+    tip: 'Summary, contact details, and the main delivery numbers.',
   },
   {
     id: 'experience',
@@ -39,7 +39,7 @@ const RECRUITER_PITCH_STEPS: PitchStep[] = [
       'Technical lead and architect roles across Latin America and international teams, from Dataverse and Azure integration to CI/CD standards, code reviews and mentoring.',
     tab: 'experience',
     scrollToSelector: 'main',
-    tip: 'Leadership experience across consulting engagements and enterprise teams.',
+    tip: 'Roles, delivery work, and team leadership.',
   },
   {
     id: 'skills',
@@ -48,16 +48,16 @@ const RECRUITER_PITCH_STEPS: PitchStep[] = [
       'Delivered 30% faster data access, 40% faster approval workflows, and 50,000+ daily Azure Service Bus transactions. Click any skill for a short explanation of the technology.',
     tab: 'skills',
     scrollToSelector: 'main',
-    tip: 'Hands-on Dynamics 365, Power Platform, and Azure skills with measurable results.',
+    tip: 'Click a skill for a short explanation.',
   },
   {
     id: 'connect',
-    title: 'Ready to Collaborate',
+    title: 'Get in touch',
     description:
-      'Open to hands-on Dynamics 365 CE developer and architect roles across LATAM and US time zones. Connect directly via email or LinkedIn, or export the ATS-ready PDF resume.',
+      'Open to Dynamics 365 CE developer and architect roles across LATAM and US time zones. Email, LinkedIn, or the PDF resume are on the Summary tab.',
     tab: 'summary',
     scrollToSelector: 'main',
-    tip: 'Use the Summary contact card or Command Bar to email, share, or export a PDF resume.',
+    tip: 'Use the contact card or the command bar to email, share, or export a PDF.',
   },
 ];
 

@@ -72,27 +72,27 @@ const EXECUTIVE_METRICS = [
 
 const ARCHITECTURE_PILLARS = [
   {
-    title: 'Low-Code First, Pro-Code When It Counts',
+    title: 'Low-code first',
     description:
-      'Use Power Platform native capabilities for speed and maintainability, reserving C# plugins, Azure Functions, and TypeScript/React PCF controls for complex domain logic.',
+      'Use Power Platform where it fits. Use C# plugins, Azure Functions, and PCF controls when the logic needs it.',
     icon: <CodeIcon className="w-5 h-5 text-[#0078d4]" />,
   },
   {
-    title: 'Dataverse Performance & Storage Discipline',
+    title: 'Dataverse performance and storage',
     description:
-      'Design clean relational models, role-based security, caching strategies, and Azure Blob offloading to keep high-volume environments fast and cost-efficient.',
+      'Keep the data model, security roles, caching, and attachment storage in shape so large environments stay usable.',
     icon: <ServerIcon className="w-5 h-5 text-[#005a9e]" />,
   },
   {
-    title: 'Resilient Cloud-Native Integrations',
+    title: 'Integrations',
     description:
-      'Replace brittle point-to-point syncs with decoupled Azure Service Bus, Logic Apps, and API Management patterns built for 99.9% reliability.',
+      'Prefer Azure Service Bus, Logic Apps, and APIs over point-to-point syncs.',
     icon: <CloudIcon className="w-5 h-5 text-[#008AD7]" />,
   },
   {
-    title: 'Global Cross-Functional Leadership',
+    title: 'Leadership',
     description:
-      'Partner directly with C-level stakeholders and engineering teams in Portuguese, English, or Spanish—establishing ALM governance, CI/CD pipelines, and code quality standards.',
+      'Code reviews, ALM, CI/CD, and mentoring, in Portuguese, English, or Spanish.',
     icon: <UsersIcon className="w-5 h-5 text-[#107C10]" />,
   },
 ];
@@ -466,11 +466,11 @@ const App: React.FC = () => {
               <div className={`tab-content ${activeTab === 'about' ? 'block' : 'hidden'}`}>
                 <div className="mb-6 pb-3 border-b border-[#edebe9]">
                   <h2 className="text-xl font-semibold text-[#201f1e]">
-                    My Story &amp; Architecture Philosophy
+                    My Story
                   </h2>
                   <p className="text-sm text-[#605e5c] mt-0.5">
-                    15+ years from functional consultant to hands-on Dynamics 365 CE developer and
-                    solution architect
+                    From Dynamics CRM consultant in 2011 to Dynamics 365 CE developer and solution
+                    architect
                   </p>
                 </div>
 

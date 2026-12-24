@@ -65,7 +65,7 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour, achievements = ACHIEVE
         </div>
         <h2 className="text-3xl font-light text-[#201f1e] mb-2">Help &amp; Tips</h2>
         <p className="text-[14px] text-[#605e5c]">
-          Discover keyboard shortcuts, Easter eggs, architecture docs, and tips for the best experience
+          Keyboard shortcuts, Clippy, the guided tour, and a few hidden extras
         </p>
         {onStartTour && (
           <div className="mt-4">

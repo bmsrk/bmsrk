@@ -352,7 +352,7 @@ const DynamicsShell: React.FC<DynamicsShellProps> = ({
       results.push({
         id: 'about',
         category: 'General',
-        title: 'My Story & Architecture Philosophy',
+        title: 'My Story',
         subtitle: 'Biography',
         tab: 'about',
         icon: <BookIcon className="w-4 h-4 text-orange-600" />,

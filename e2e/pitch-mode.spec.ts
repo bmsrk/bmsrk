@@ -29,7 +29,7 @@ test.describe('Guided Tour (Recruiter & Client Pitch Mode)', () => {
 
     await tourNext(page);
     await expect(page.getByText('4 of 4')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Ready to Collaborate' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Get in touch' })).toBeVisible();
     await expect(page.getByText(/\$\d+/)).toHaveCount(0);
     await tourSettled(page);
     await screenshot(page, testInfo, '15-pitch-mode-final.png', false);
