@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Section } from '../common';
-import { ACHIEVEMENTS } from './Achievements';
+import { ACHIEVEMENTS, Achievement } from './Achievements';
 import {
   RocketIcon,
   CheckMarkIcon,
@@ -15,6 +15,7 @@ import {
 
 interface HelpPageProps {
   onStartTour?: () => void;
+  achievements?: Achievement[];
 }
 
 interface FAQItemProps {
@@ -28,12 +29,14 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
   return (
     <div className="border border-[#edebe9] rounded-sm overflow-hidden bg-white hover:shadow-fluent transition-shadow">
       <button
+        type="button"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full text-left p-4 flex items-center justify-between hover:bg-[#f3f2f1] transition-colors"
+        className="w-full text-left p-4 flex items-center justify-between hover:bg-[#f3f2f1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0078d4]"
       >
         <span className="font-semibold text-[#201f1e] text-[14px]">{question}</span>
         <svg
-          className={`w-5 h-5 text-[#605e5c] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+          className={`w-5 h-5 text-[#605e5c] transition-transform flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -42,7 +45,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
         </svg>
       </button>
       {isOpen && (
-        <div className="p-4 pt-0 text-[13px] text-[#323130] leading-relaxed border-t border-[#edebe9] bg-[#faf9f8]">
+        <div className="p-4 pt-3 text-[13px] text-[#323130] leading-relaxed border-t border-[#edebe9] bg-[#faf9f8]">
           {answer}
         </div>
       )}
@@ -50,7 +53,9 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer }) => {
   );
 };
 
-const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
+const HelpPage: React.FC<HelpPageProps> = ({ onStartTour, achievements = ACHIEVEMENTS }) => {
+  const unlockedCount = achievements.filter((a) => a.unlocked).length;
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -58,13 +63,14 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
         <div className="inline-flex items-center justify-center w-16 h-16 bg-[#0078d4] rounded-full mb-4">
           <HelpIcon className="w-8 h-8 text-white" />
         </div>
-        <h1 className="text-3xl font-light text-[#201f1e] mb-2">Help & Tips</h1>
+        <h2 className="text-3xl font-light text-[#201f1e] mb-2">Help &amp; Tips</h2>
         <p className="text-[14px] text-[#605e5c]">
-          Discover hidden features, Easter eggs, and tips for the best experience
+          Discover keyboard shortcuts, Easter eggs, architecture docs, and tips for the best experience
         </p>
         {onStartTour && (
           <div className="mt-4">
             <button
+              type="button"
               onClick={onStartTour}
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#0078d4] to-[#00bcf2] hover:from-[#106ebe] hover:to-[#00a7d9] text-white font-semibold rounded-lg shadow-lg transition-all hover:scale-105"
             >
@@ -72,8 +78,8 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
               Start Guided Tour with Clippy
               <RocketIcon className="w-5 h-5" />
             </button>
-            <p className="text-xs text-gray-500 mt-2">
-              Take a 2-minute interactive tour of this portfolio
+            <p className="text-xs text-[#605e5c] mt-2">
+              Take a 60-second interactive tour of this portfolio
             </p>
           </div>
         )}
@@ -116,8 +122,8 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                   office assistant! He&apos;ll share fun facts and tips about this resume.
                 </p>
                 <p className="text-[13px] text-[#323130]">
-                  <strong>New:</strong> Click on any skill&apos;s project count badge in the Skills tab to have Clippy
-                  explain the technology, show how many projects use it, and provide a link to learn more!
+                  <strong>New:</strong> Click on any skill in the Skills tab to have Clippy
+                  explain the technology and provide a link to learn more!
                 </p>
               </div>
             </div>
@@ -130,7 +136,7 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                 <h3 className="font-bold text-[15px] text-[#201f1e] mb-2">Achievement System</h3>
                 <p className="text-[13px] text-[#323130]">
                   Unlock achievements by exploring different features! Notifications appear in the
-                  top-right when you earn them. Can you unlock all 8 achievements?
+                  top-right when you earn them. Can you unlock all {achievements.length} achievements?
                 </p>
               </div>
             </div>
@@ -139,9 +145,9 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
       </Section>
 
       {/* Achievements Gallery */}
-      <Section title="🏆 Achievements Gallery">
+      <Section title={`🏆 Achievements Gallery (${unlockedCount}/${achievements.length} unlocked)`}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {ACHIEVEMENTS.map((achievement) => (
+          {achievements.map((achievement) => (
             <div
               key={achievement.id}
               className={`border rounded-lg p-4 transition-all ${
@@ -247,17 +253,18 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                 <li className="flex items-start gap-2">
                   <CheckMarkIcon className="w-4 h-4 text-[#0078d4] mt-0.5 flex-shrink-0" />
                   <span>
-                    Use the <strong>&quot;Printable Version&quot;</strong> tab for an ATS-friendly,
+                    Use the <strong>&quot;Printable Version (ATS)&quot;</strong> tab for an ATS-friendly,
                     clean resume format
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckMarkIcon className="w-4 h-4 text-[#0078d4] mt-0.5 flex-shrink-0" />
                   <span>
-                    Click <strong>&quot;Export to PDF&quot;</strong> in the command bar or press{' '}
+                    Click <strong>&quot;Export PDF&quot;</strong> in the command bar or press{' '}
                     <kbd className="px-1.5 py-0.5 bg-white border border-gray-300 rounded text-[11px] font-mono">
                       Ctrl+P
-                    </kbd>
+                    </kbd>{' '}
+                    from any tab to print the clean ATS resume
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -365,7 +372,7 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                   <ul className="list-disc ml-5 space-y-2 text-sm text-[#323130]">
                     <li><strong>Data Source:</strong> Static JSON (<code>resume_data.json</code>) mimicking a Dataverse Web API response.</li>
                     <li><strong>State Strategy:</strong> React <code>useState</code> and <code>useMemo</code> for local UI state (tabs, search filtering, expansion).</li>
-                    <li><strong>Search Logic:</strong> In-memory filtering across multiple entity arrays (Jobs, Skills, Projects).</li>
+                    <li><strong>Search Logic:</strong> In-memory filtering across multiple entity arrays (Jobs, Skills, Qualifications).</li>
                   </ul>
                 </div>
               </div>
@@ -386,7 +393,7 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                 </p>
                 <ul className="mt-2 space-y-1 text-sm text-[#605e5c]">
                   <li>• <strong>Global Header:</strong> Office 365 Waffle, Environment selector, and User context.</li>
-                  <li>• <strong>Command Bar (Ribbon):</strong> Contextual actions (New, Save, Email Link) with tooltips.</li>
+                  <li>• <strong>Command Bar (Ribbon):</strong> Contextual actions (Email, Copy Email, Share Link, Export PDF) with keyboard focus styles.</li>
                   <li>• <strong>Sitemap (Navigation):</strong> Collapsible left-hand navigation grouping entities by category.</li>
                   <li>• <strong>Form Header:</strong> High-level summary fields (Status, Owner) and entity image with smart cropping.</li>
                 </ul>
@@ -413,19 +420,9 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                     <td className="px-4 py-2 font-mono text-xs">title, activeTab, data</td>
                   </tr>
                   <tr>
-                    <td className="px-4 py-2 font-mono text-xs">HireMe</td>
-                    <td className="px-4 py-2">Engagement models and rate card with &quot;Inquire&quot; call-to-actions.</td>
-                    <td className="px-4 py-2 font-mono text-xs">-</td>
-                  </tr>
-                  <tr>
                     <td className="px-4 py-2 font-mono text-xs">PrintableResume</td>
-                    <td className="px-4 py-2">ATS-optimized, print-ready linear layout. Automatically triggered on PDF export.</td>
+                    <td className="px-4 py-2">ATS-friendly linear layout, shown in the Printable Version tab and when printing with Ctrl+P.</td>
                     <td className="px-4 py-2 font-mono text-xs">data</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-2 font-mono text-xs">ProjectsGallery</td>
-                    <td className="px-4 py-2">Card-based view with tag filtering logic for portfolio items.</td>
-                    <td className="px-4 py-2 font-mono text-xs">projects[]</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2 font-mono text-xs">ExperienceItem</td>
@@ -439,8 +436,8 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
                   </tr>
                   <tr>
                     <td className="px-4 py-2 font-mono text-xs">Clippy</td>
-                    <td className="px-4 py-2">Interactive assistant that explains technologies and displays project counts.</td>
-                    <td className="px-4 py-2 font-mono text-xs">skill, projects[], onClose</td>
+                    <td className="px-4 py-2">Interactive assistant that explains technologies and shares tips about this resume.</td>
+                    <td className="px-4 py-2 font-mono text-xs">skill, onClose</td>
                   </tr>
                 </tbody>
               </table>
@@ -454,7 +451,7 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
         <div className="space-y-3">
           <FAQItem
             question="How do I export this resume to PDF?"
-            answer="Click the 'Export to PDF' button in the command bar (ribbon) at the top, or press Ctrl+P. For the best results, use the 'Printable Version' tab which provides a clean, ATS-friendly format."
+            answer="Click 'Export PDF' in the command bar (or the PDF button on mobile) to download a text-based PDF that applicant tracking systems can read. Ctrl+P from any tab also works: choose 'Save as PDF' in the print dialog."
           />
           <FAQItem
             question="Can I use this template for my own resume?"
@@ -462,15 +459,15 @@ const HelpPage: React.FC<HelpPageProps> = ({ onStartTour }) => {
           />
           <FAQItem
             question="What achievements can I unlock?"
-            answer="There are 8 achievements total: Explorer (visit all tabs), Classic Gamer (Konami Code), Nostalgia Trip (meet Clippy), Detective (use search), Professional (export PDF), Networker (share link), Speed Reader (5 tabs in 30 seconds), and Completionist (unlock all achievements)."
+            answer="There are 9 achievements total: Explorer (visit all tabs), Classic Gamer (Konami Code), Nostalgia Trip (meet Clippy), Detective (use search), Professional (export PDF), Networker (share link), Speed Reader (5 tabs in 30 seconds), Tourist (complete the guided tour), and Completionist (unlock all other achievements)."
           />
           <FAQItem
             question="Does this work on mobile devices?"
-            answer="Yes! The interface is fully responsive and optimized for mobile, tablet, and desktop viewing. The navigation automatically adapts to smaller screens with a mobile-friendly menu."
+            answer="Yes! The interface is fully responsive and optimized for mobile, tablet, and desktop viewing. The navigation automatically adapts to smaller screens with a mobile-friendly drawer, search, and quick contact/PDF actions."
           />
           <FAQItem
             question="How do I contact Bruno?"
-            answer="You can reach out via email at bruno.m.servulo@gmail.com, connect on LinkedIn, or check out the contact details in the Summary tab. The 'Email a Link' button in the command bar will open your email client."
+            answer="You can reach out via email at bruno.m.servulo@gmail.com, copy the email in one click, or connect on LinkedIn and GitHub from the Summary tab or top Command Bar."
           />
           <FAQItem
             question="What is the Printable Version tab?"

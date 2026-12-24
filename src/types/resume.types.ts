@@ -3,7 +3,9 @@ export interface ContactInfo {
   email: string;
   phone: string;
   linkedin: string;
+  github?: string;
   portfolio: string;
+  workAuthorization?: string;
 }
 
 export interface SkillCategory {
@@ -16,13 +18,29 @@ export interface Achievement {
   description: string;
 }
 
+/** The six areas a work highlight can be tagged with. */
+export type HighlightArea =
+  | 'architecture'
+  | 'development'
+  | 'alm'
+  | 'integration'
+  | 'performance'
+  | 'leadership';
+
+export interface JobHighlight {
+  area: HighlightArea;
+  text: string;
+}
+
 export interface Job {
   company: string;
   title: string;
+  employmentType?: string;
   date: string;
   location: string;
   intro?: string;
   responsibilities: string[];
+  highlights?: JobHighlight[];
   technologies?: string[];
 }
 
@@ -37,8 +55,11 @@ export interface Project {
   title: string;
   role: string;
   customer?: string;
+  location?: string;
   date: string;
   description: string;
+  challenge?: string;
+  solution?: string;
   technologies: string[];
   impact: string[];
 }
@@ -59,6 +80,7 @@ export interface ResumeData {
   experience: Job[];
   education: Education[];
   certifications: string[];
+  certificationsNote?: string;
   languages: string[];
   projects: Project[];
   skill_metadata?: Record<string, SkillMetadata>;

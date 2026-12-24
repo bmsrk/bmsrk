@@ -25,9 +25,9 @@ interface PitchStep {
 const RECRUITER_PITCH_STEPS: PitchStep[] = [
   {
     id: 'summary',
-    title: 'Professional Summary',
+    title: 'Executive Summary',
     description:
-      '10+ years of Dynamics 365 expertise across enterprise implementations. Led projects serving 10,000+ users in finance, manufacturing, and government sectors.',
+      'Hands-on Dynamics 365 CE developer for 15+ years: plugins, Dataverse, Power Platform and Azure integrations, on platforms serving 10,000+ users in finance, manufacturing, retail, healthcare, and telecom.',
     tab: 'summary',
     scrollToSelector: 'main',
     tip: 'Proven track record with measurable business impact.',
@@ -36,28 +36,28 @@ const RECRUITER_PITCH_STEPS: PitchStep[] = [
     id: 'experience',
     title: 'Experience & Leadership',
     description:
-      'Technical Lead roles across 4 organizations. Expert in solution architecture, team leadership, and delivering complex CRM implementations on time and within budget.',
+      'Technical lead and architect roles across Latin America and international teams, from Dataverse and Azure integration to CI/CD standards, code reviews and mentoring.',
     tab: 'experience',
     scrollToSelector: 'main',
-    tip: 'Leadership experience with cross-functional teams.',
+    tip: 'Leadership experience across consulting engagements and enterprise teams.',
   },
   {
-    id: 'projects',
-    title: 'Key Projects & Impact',
+    id: 'skills',
+    title: 'Skills & Delivery Impact',
     description:
-      'Delivered 30% performance improvements and 20% cost savings. Click any technology badge to filter projects by skill.',
-    tab: 'projects',
+      'Delivered 30% faster data access, 40% faster approval workflows, and 50,000+ daily Azure Service Bus transactions. Click any skill for a short explanation of the technology.',
+    tab: 'skills',
     scrollToSelector: 'main',
-    tip: 'Real-world results with documented ROI.',
+    tip: 'Hands-on Dynamics 365, Power Platform, and Azure skills with measurable results.',
   },
   {
-    id: 'hire',
+    id: 'connect',
     title: 'Ready to Collaborate',
     description:
-      'Available for contracts and consulting. Competitive rates, immediate availability, remote work across LATAM and US time zones. Contact details and rates listed here.',
-    tab: 'hire',
+      'Open to hands-on Dynamics 365 CE developer and architect roles across LATAM and US time zones. Connect directly via email or LinkedIn, or export the ATS-ready PDF resume.',
+    tab: 'summary',
     scrollToSelector: 'main',
-    tip: 'Flexible engagement models to fit your needs.',
+    tip: 'Use the Summary contact card or Command Bar to email, share, or export a PDF resume.',
   },
 ];
 

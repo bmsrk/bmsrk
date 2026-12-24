@@ -1,8 +1,8 @@
 # Hi there, I'm Bruno Maciel Servulo 👋
 
-### 🚀 Dynamics 365 Technical Specialist | Microsoft Cloud Architect | Full-Stack Developer
+### 🚀 Dynamics 365 CE Specialist Developer | Dataverse, Plugins, Power Platform & Azure Integrations
 
-I'm a Microsoft-certified Technical Specialist with **15 years of experience** architecting enterprise-scale Dynamics 365 Customer Engagement, Power Platform, and Azure integration solutions for Fortune 500 companies.
+I'm a Dynamics 365 CE developer and solution architect with **15+ years of hands-on experience** building plugins, Power Platform solutions, and Azure integrations on Dynamics 365 Customer Engagement and Dataverse, working remotely across Latin America and US time zones.
 
 ## 📫 Let's Connect
 
@@ -57,17 +57,17 @@ I'm a Microsoft-certified Technical Specialist with **15 years of experience** a
 ## 🌟 Featured Achievements
 
 - 🏆 **Enterprise Transformation** - Led CRM modernization for 10,000+ users, reducing downtime by 20%
-- ⚡ **Performance Optimization** - Improved data access speed by 30% through optimized Azure architecture
-- 💰 **Cost Reduction** - Delivered 20% operational cost savings through strategic cloud architecture
-- 🔒 **Security Leadership** - Implemented SOC 2 compliance frameworks for enterprise CRM systems
-- 🎯 **Migration Expert** - Successfully executed multi-million dollar CRM migration projects
+- ⚡ **Performance Optimization** - Improved data access speed by 30% by redesigning the data architecture and caching strategies
+- 💰 **Cost Reduction** - Cut Dataverse storage costs by 15% by offloading attachments to Azure Blob Storage
+- 🔒 **Access & Security Design** - Rebuilt the permission system from scratch using Dataverse Access Teams
+- 👥 **Team Leadership** - Managed a team of 6 developers on a financial-services engagement, writing their user stories and mentoring them
 
 ---
 
 ## 💼 Open to Opportunities
 
-I'm currently open to **contract roles** and **consulting engagements** in:
-- Dynamics 365 CE/CRM Architecture & Implementation
+I'm currently open to **Dynamics 365 CE developer and specialist roles** and **consulting engagements** in:
+- Dynamics 365 CE/CRM & Dataverse Architecture
 - Power Platform Development & PCF Components
 - Azure Integration & Cloud Architecture
 - Technical Leadership & Team Mentoring
@@ -105,14 +105,14 @@ Fully rendered screenshots of the interactive portfolio, automatically generated
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="screenshots/03-projects.png" width="100%" alt="Projects Gallery" /><br />
-      <strong>Projects Gallery</strong><br />
-      <em>Key initiatives with measurable impact</em>
+      <img src="screenshots/08-experience.png" width="100%" alt="Experience Timeline" /><br />
+      <strong>Experience Timeline</strong><br />
+      <em>Consulting and full-time roles with measurable impact</em>
     </td>
     <td align="center" width="50%">
       <img src="screenshots/05-skills.png" width="100%" alt="Skills Grid" /><br />
       <strong>Skills Grid</strong><br />
-      <em>Technical competencies with project counts</em>
+      <em>Technical competencies by category</em>
     </td>
   </tr>
 </table>
@@ -141,12 +141,12 @@ Fully rendered screenshots of the interactive portfolio, automatically generated
     <td align="center" width="33%">
       <img src="screenshots/12-pitch-mode-start.png" width="100%" alt="Pitch Mode Start" /><br />
       <strong>Welcome Screen</strong><br />
-      <em>Auto-starts on first visit</em>
+      <em>On-demand 60-second guided tour</em>
     </td>
     <td align="center" width="33%">
       <img src="screenshots/13-pitch-mode-step2.png" width="100%" alt="Pitch Mode Step 2" /><br />
       <strong>Experience Highlight</strong><br />
-      <em>10+ years of excellence</em>
+      <em>Leading enterprise teams, code reviews and mentoring</em>
     </td>
     <td align="center" width="33%">
       <img src="screenshots/15-pitch-mode-final.png" width="100%" alt="Pitch Mode Final" /><br />

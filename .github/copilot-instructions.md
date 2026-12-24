@@ -6,7 +6,7 @@ This repository contains a personal portfolio/resume website built with React, T
 
 - **Framework**: React 19 with TypeScript
 - **Build Tool**: Vite 6
-- **Styling**: Tailwind CSS (utility classes)
+- **Styling**: Tailwind CSS 3 (utility classes, compiled at build time by PostCSS; theme in `tailwind.config.js`, hand-written rules in `src/styles/custom.css`)
 - **Deployment**: GitHub Pages via Vite static site generation
 - **Base URL**: `/bmsrk/` (configured in vite.config.ts)
 
@@ -91,10 +91,9 @@ npm run preview
 - Custom hooks in `src/hooks/` directory
 - **Important hooks**:
   - `useNaturalTyping`: Provides natural typing animation with variable speeds
-  - `useSpeakingAnimation`: Coordinates audio playback with typing animation
-  - `useResumeData`: Fetches and manages resume data from JSON
+  - `useSpeakingAnimation`: Typing animation for tour text
+  - `useResumeData`: Loads resume data from the bundled JSON
   - `useProjectFilter`: Manages project filtering state
-  - `useWelcomeFlow`: State machine for welcome modal and tour flow
 
 ### Custom Hooks Best Practices
 
@@ -102,7 +101,7 @@ npm run preview
 - Use `useRef` for storing callbacks that shouldn't trigger re-renders
 - Keep effect dependencies minimal - remove callbacks from dependency arrays when possible
 - Ensure proper cleanup in `useEffect` return functions
-- Use `useMemo` for singleton instances (e.g., audio singletons)
+- Use `useMemo` for values that should be created once
 
 ## Architecture Notes
 
@@ -110,8 +109,7 @@ npm run preview
 - Uses Tailwind CSS utility classes for styling
 - Color scheme follows Microsoft Dynamics 365 branding (`#0078d4` primary)
 - Responsive design with mobile-first approach
-- **Audio System**: Uses Web Audio API via `simsAudio` singleton for speech-like sounds
-- **Animation System**: Natural typing animation with Sims-like audio playback
+- **Animation System**: Natural typing animation for tour text (no audio)
 
 ## Build and Deployment
 
@@ -127,14 +125,16 @@ npm run preview
 - `eslint.config.js`: ESLint configuration (flat config format)
 - `.prettierrc`: Prettier formatting rules
 - `package.json`: Dependencies and scripts
-- `src/utils/simsAudio.ts`: Singleton audio generator for speech-like sounds
+- `tailwind.config.js`: Tailwind theme and the files whose classes are compiled
+- `src/styles/custom.css`: Hand-written rules, loaded before `src/styles/tailwind.css` (utilities win on equal specificity)
+- `src/utils/resumePdf.ts`: Text-based PDF export (jsPDF), used by the Export PDF button
 - `src/context/ResumeContext.tsx`: Global state management for resume data and filters
 
 ## Testing
 
-- Currently no test framework is configured
+- **E2E Testing**: Playwright tests in `e2e/` (`npm run test:e2e`) cover navigation, tabs, Clippy, the guided tour, PDF export and achievements
 - Type checking serves as the primary validation (`npm run type-check`)
-- Consider adding Vitest, Jest, or React Testing Library for future test coverage
+- No unit test framework is configured
 
 ## Notes for AI Assistants
 
@@ -145,5 +145,4 @@ npm run preview
 - Use the `@/` path alias for all imports from the src directory
 - Ensure all TypeScript strict mode checks pass
 - **Performance**: Always apply React performance best practices (memoization, refs for callbacks, minimal dependencies)
-- **State machines**: Use proper state machine patterns for complex UI flows (see `useWelcomeFlow`)
 

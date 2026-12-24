@@ -6,7 +6,7 @@ This repository contains a personal portfolio/resume website built with React, T
 
 - **Framework**: React 19 with TypeScript
 - **Build Tool**: Vite 6
-- **Styling**: Tailwind CSS (utility classes)
+- **Styling**: Tailwind CSS 3 (utility classes, compiled at build time by PostCSS; theme in `tailwind.config.js`, hand-written rules in `src/styles/custom.css`)
 - **Deployment**: GitHub Pages via Vite static site generation
 - **Base URL**: `/bmsrk/` (configured in vite.config.ts)
 - **Testing**: Playwright for E2E tests with screenshot capabilities
@@ -65,7 +65,7 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
   - Memoize context provider values to prevent unnecessary re-renders
   - Remove unstable dependencies from effect arrays (use refs for callbacks)
   - Wrap complex components with `React.memo()` to prevent unnecessary re-renders
-  - Use the custom `useTimer` hook for timeout/interval management
+  - Clear timers in the cleanup function of the effect that started them
 
 ### Code Formatting
 
@@ -105,11 +105,8 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - Custom hooks in `src/hooks/` directory
 - **Important hooks**:
   - `useNaturalTyping`: Provides natural typing animation with variable speeds
-  - `useSpeakingAnimation`: Coordinates audio playback with typing animation
-  - `useResumeData`: Fetches and manages resume data from JSON
-  - `useProjectFilter`: Manages project filtering state
-  - `useWelcomeFlow`: State machine for welcome modal and tour flow
-  - `useTimer`: Manages timers with automatic cleanup
+  - `useSpeakingAnimation`: Typing animation for tour text
+  - `useResumeData`: Loads resume data from the bundled JSON
   - `useOnboardingStorage`: Handles localStorage for onboarding state
   - `usePrefersReducedMotion`: Detects user motion preferences for accessibility
 
@@ -119,8 +116,7 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - Use `useRef` for storing callbacks that shouldn't trigger re-renders
 - Keep effect dependencies minimal - remove callbacks from dependency arrays when possible
 - Ensure proper cleanup in `useEffect` return functions
-- Use `useMemo` for singleton instances (e.g., audio singletons)
-- Use the `useTimer` hook for setTimeout/setInterval operations instead of manual cleanup
+- Use `useMemo` for values that should be created once
 
 ### Accessibility
 
@@ -138,10 +134,9 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - Uses Tailwind CSS utility classes for styling
 - Color scheme follows Microsoft Dynamics 365 branding (`#0078d4` primary)
 - Responsive design with mobile-first approach
-- **Audio System**: Uses Web Audio API via `simsAudio` singleton for speech-like sounds
-- **Animation System**: Natural typing animation with Sims-like audio playback
+- **Animation System**: Natural typing animation for tour text (no audio)
 - **Easter Eggs**: Konami code support, achievements system
-- **Guided Tours**: RecruiterPitchMode and EnhancedPitchMode for interactive onboarding
+- **Guided Tours**: `RecruiterPitchMode` is the Clippy tour started from the Help tab
 
 ## Build and Deployment
 
@@ -158,11 +153,14 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - `eslint.config.js`: ESLint configuration (flat config format)
 - `.prettierrc`: Prettier formatting rules
 - `package.json`: Dependencies and scripts
-- `src/utils/simsAudio.ts`: Singleton audio generator for speech-like sounds
+- `tailwind.config.js`: Tailwind theme and the files whose classes are compiled
+- `postcss.config.js`: Runs Tailwind and Autoprefixer when CSS is built
+- `src/styles/custom.css`: Hand-written rules, loaded before `src/styles/tailwind.css`
+- `src/utils/resumePdf.ts`: Text-based PDF export (jsPDF), used by the Export PDF button
 - `src/context/ResumeContext.tsx`: Global state management for resume data and filters
 - `src/config/onboarding.ts`: Configuration for welcome flow and tours
 - `playwright.config.ts`: Playwright E2E test configuration
-- `public/resume_data.json`: Resume data source
+- `src/data/resume_data.json`: Resume data source, also copied to `public/resume_data.json`
 
 ## Testing
 
@@ -170,13 +168,12 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - **Test Coverage**: 
   - Onboarding flow
   - Navigation and tabs
-  - Projects filtering
   - Skills interaction
   - Qualifications display
   - Experience timeline
   - Pitch mode tours
   - Easter eggs and achievements
-  - Hire me section
+  - Resume PDF export
 - **Screenshot Testing**: Automated screenshot generation in `screenshots/` directory
 - Type checking serves as the primary validation (`npm run type-check`)
 - No unit test framework configured (React Testing Library could be added)
@@ -186,12 +183,13 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - **GitHub Actions**: Automated deployment on push to `main`
 - **Workflow Steps**:
   1. Checkout code
-  2. Setup Node.js
+  2. Setup Node.js (22)
   3. Install dependencies (`npm ci`)
   4. Run type check (`npm run type-check`)
-  5. Run linter (`npm run lint`)
-  6. Build project (`npm run build`)
-  7. Deploy to GitHub Pages
+  5. Build project (`npm run build`, which type-checks again)
+  6. Deploy to GitHub Pages
+
+The workflow does not run `npm run lint` or the Playwright tests; run them locally before pushing.
 
 ## Notes for AI Assistants
 
@@ -202,7 +200,6 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 - Use the `@/` path alias for all imports from the src directory
 - Ensure all TypeScript strict mode checks pass
 - **Performance**: Always apply React performance best practices (memoization, refs for callbacks, minimal dependencies)
-- **State machines**: Use proper state machine patterns for complex UI flows (see `useWelcomeFlow`)
 - **Accessibility**: Always use semantic HTML and proper ARIA attributes
 - **Testing**: Run E2E tests to verify UI changes don't break existing functionality
 - **Documentation**: Keep README and agents.md in sync with code changes
@@ -210,23 +207,25 @@ npm run test:e2e:screenshots  # Generate screenshots in screenshots/ directory
 ## Project-Specific Patterns
 
 ### Modal Components
-- Welcome modals use typing animations with audio
-- Tours (PitchMode) navigate between tabs with step-by-step guidance
+- The guided tour types its text with `useNaturalTyping` (no audio)
+- The guided tour (`RecruiterPitchMode`) navigates between tabs with step-by-step guidance
 - Always include ESC key support for closing modals
 
 ### Data Loading
-- Resume data is fetched from `public/resume_data.json`
+- Resume data is imported from `src/data/resume_data.json` at build time
 - Use `useResumeData` hook for accessing data
-- Loading states are handled with LoadingModal component
+- Loading and error states are rendered inline by `App.tsx`
 - Error states should be user-friendly
 
 ### Filtering & Search
-- Projects can be filtered by technology or business segment
-- Skills link to filtered project views
-- Use `useProjectFilter` for managing filter state
+- Search covers skills, experience, and qualifications
+- Skills open Clippy with a short technology explanation
 
 ### Styling Conventions
 - Use Tailwind utility classes
+- Tailwind is compiled by PostCSS: the theme (brand colors, `shadow-fluent`, Segoe UI font) is in `tailwind.config.js`
+- Hand-written rules (print layout, scrollbar, animations, easter eggs) live in `src/styles/custom.css`, loaded before Tailwind so that a utility wins on equal specificity
+- Do not build class names from variables: the compiler only sees complete class names in the source
 - Follow Dynamics 365 color palette
 - Responsive breakpoints: sm (640px), md (768px), lg (1024px)
 - Print styles use `print:` prefix utilities

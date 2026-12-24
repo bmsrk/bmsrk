@@ -4,6 +4,9 @@ import { HelmetProvider } from '@dr.pogodin/react-helmet';
 import App from './App';
 import { ResumeProvider } from './context/ResumeContext';
 import { ErrorBoundary } from './components/common';
+// Hand-written rules first, so that Tailwind utilities win on equal specificity
+import './styles/custom.css';
+import './styles/tailwind.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
