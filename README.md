@@ -182,6 +182,4 @@ npm install
 npm run test:e2e:screenshots
 ```
 
-See [screenshots/README.md](screenshots/README.md) for a complete list of available screenshots.
-
 ---
